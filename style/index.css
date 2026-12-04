@@ -11,7 +11,7 @@ body {
   justify-content: center;
   align-items: center;
   background-color: #0d1117; 
-  background-image: linear-gradient(rgba(10, 14, 20, 0.55), rgba(10, 14, 20, 0.7)), url('/assits/background.jpg'); 
+  background-image: linear-gradient(rgba(10, 14, 20, 0.55), rgba(10, 14, 20, 0.7)), url('assits/background.jpg'); 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
