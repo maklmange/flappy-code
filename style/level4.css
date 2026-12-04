@@ -1,0 +1,388 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+  direction: rtl;
+  color: #e6edf3;
+  font-family: "Segoe UI", Tahoma, Geneva,
+   Verdana,
+   sans-serif;
+  background: radial-gradient(circle at center,
+   #0d1520 0%, #030406 100%);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   خلفية الأكواد الحية المتجددة
+========================================= */
+#world-code-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #030406;
+}
+
+#world-code-background span {
+  position: absolute;
+  padding: 8px 16px;
+  border: 1px solid rgba(0, 198, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(9, 13, 20, 0.82);
+  box-shadow: 0 0 22px rgba(0, 198, 255, 0.16);
+  direction: ltr;
+  white-space: nowrap;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0;
+  animation: livingCodeCycle 7.2s infinite ease-in-out;
+}
+
+#world-code-background span:nth-child(1) {
+  top: 14%;
+  left: 10%;
+  color: #79c0ff;
+  animation-delay: 0s;
+}
+
+#world-code-background span:nth-child(2) {
+  top: 26%;
+  right: 11%;
+  color: #7ee787;
+  animation-delay: 1.8s;
+}
+
+#world-code-background span:nth-child(3) {
+  bottom: 24%;
+  left: 12%;
+  color: #a5d6ff;
+  animation-delay: 3.6s;
+}
+
+#world-code-background span:nth-child(4) {
+  bottom: 14%;
+  right: 11%;
+  color: #7ee787;
+  animation-delay: 5.4s;
+}
+
+/* =========================================
+   الإطار العام والمشاهد
+========================================= */
+.game {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+}
+
+.game > section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px 30px;
+  border: 1px solid rgba(0, 198, 255, 0.25);
+  border-radius: 20px;
+  background: rgba(16, 21, 29, 0.92);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75),
+              0 0 35px rgba(0, 198, 255, 0.1);
+  backdrop-filter: blur(12px);
+  animation: fadeInScene 0.55s ease forwards;
+}
+
+h1,
+h2 {
+  font-size: 1.65rem;
+  color: #7ee787;
+  text-shadow: 0 0 12px rgba(126, 231, 135, 0.35);
+}
+
+h3 {
+  width: 100%;
+  color: #79c0ff;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+h3:first-child {
+  margin-top: 0;
+}
+
+p {
+  color: #c9d1d9;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* =========================================
+   الجسر وحالات الطاقة (#energy-bridge)
+========================================= */
+.energy-bridge {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(0, 198, 255, 0.3);
+  border-radius: 16px;
+  background: rgba(9, 13, 20, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+.bridge-part {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 54px;
+  border: 1px dashed rgba(121, 192, 255, 0.45);
+  border-radius: 11px;
+  background: rgba(16, 21, 29, 0.85);
+  color: #79c0ff;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 1.15rem;
+  font-weight: bold;
+  transition: transform 0.3s ease,
+   background 0.3s ease,
+    border-color 0.3s ease,
+     box-shadow 0.3s ease,
+      color 0.3s ease;
+}
+
+.bridge-part.is-active {
+  transform: translateY(-3px);
+  border-style: solid;
+  border-color: #00c6ff;
+  color: #ffffff;
+  background: rgba(0, 198, 255, 0.22);
+  box-shadow: 0 0 20px rgba(0, 198, 255, 0.45);
+}
+
+.bridge-part.is-crossed {
+  border-style: solid;
+  border-color: #7ee787;
+  color: #7ee787;
+  background: rgba(46, 160, 67, 0.18);
+  box-shadow: 0 0 18px rgba(46, 160, 67, 0.35);
+}
+
+.energy-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.energy-cases span {
+  padding: 6px 14px;
+  border: 1px solid rgba(121, 192, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(121, 192, 255, 0.1);
+  color: #79c0ff;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+/* =========================================
+   الأكواد، قائمة الأدوات، ومحرر اللاعب
+========================================= */
+code {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid rgba(121, 192, 255, 0.25);
+  border-radius: 6px;
+  color: #79c0ff;
+  background: #0d1117;
+  direction: ltr;
+  font-family: "Fira Code", Consolas, monospace;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 16px 20px;
+  border: 1px solid #30363d;
+  border-left: 4px solid #00c6ff;
+  border-radius: 12px;
+  background: #090c10;
+  direction: ltr;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  color: #a5d6ff;
+  background: transparent;
+  line-height: 1.65;
+}
+
+.toolbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px dashed rgba(0, 198, 255, 0.45);
+  border-radius: 14px;
+  background: rgba(9, 12, 16, 0.85);
+}
+
+.tool-button {
+  padding: 9px 15px;
+  border: 1px solid rgba(0, 198, 255, 0.45);
+  border-radius: 10px;
+  color: #79c0ff;
+  background: rgba(0, 198, 255, 0.12);
+  cursor: pointer;
+  direction: ltr;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: bold;
+  transition: transform 0.2s ease,
+   background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tool-button:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  background: rgba(0, 198, 255, 0.25);
+  box-shadow: 0 0 16px rgba(0, 198, 255, 0.35);
+}
+
+.tool-button:active {
+  transform: scale(0.96);
+}
+
+label {
+  color: #8b949e;
+  font-size: 0.95rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  outline: none;
+  color: #7ee787;
+  background: #090c10;
+  direction: ltr;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 18px rgba(0, 198, 255, 0.25);
+}
+
+#level4-feedback {
+  min-height: 24px;
+  color: #ff7b72;
+  font-weight: bold;
+}
+
+/* =========================================
+   الأزرار ورابط العودة
+========================================= */
+#learn-branches-button,
+#unlock-branches-button,
+#run-level4-code-button,
+#level4-complete-scene a {
+  align-self: flex-start;
+  padding: 14px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  box-shadow: 0 0 18px rgba(0, 198, 255, 0.35);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#learn-branches-button:hover,
+#unlock-branches-button:hover,
+#run-level4-code-button:hover,
+#level4-complete-scene a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px rgba(0, 198, 255, 0.7);
+}
+
+#level4-complete-scene {
+  align-items: center;
+  text-align: center;
+  border-color: rgba(126, 231, 135, 0.55);
+}
+
+#level4-complete-scene a {
+  align-self: center;
+  background: linear-gradient(135deg, #2ea043, #238636);
+  box-shadow: 0 0 22px rgba(46, 160, 67, 0.45);
+}
+
+/* =========================================
+   الحركات والانتقالات
+========================================= */
+@keyframes fadeInScene {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes livingCodeCycle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px) scale(0.96);
+  }
+  20% {
+    opacity: 0.65;
+    transform: translate(8px, 0) scale(1);
+  }
+  55% {
+    opacity: 0.45;
+    transform: translate(22px, -16px) scale(1.02);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: translate(34px, -28px) scale(0.97);
+  }
+}
+
+@media (max-width: 560px) {
+  .game > section {
+    padding: 26px 20px;
+  }
+
+  .bridge-part {
+    height: 46px;
+    font-size: 1rem;
+  }
+}

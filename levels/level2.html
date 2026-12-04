@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>level 2 : variables</title>
+  <link rel="stylesheet" href="/style/level2.css">
+</head>
+<body>
+  <!-- خلفية الماتركس في بداية المرحلة -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- تظهر بعد نجاح التحدي -->
+  <div id="world-code-background" hidden aria-hidden="true">
+    <span>world = "forming"</span>
+    <span>print(world)</span>
+    <span>light = 1</span>
+    <span>def rebuild():</span>
+  </div>
+
+  <main class="game">
+
+    <section id="arrival-scene">
+      <h1>المرحلة الثانية: العالم يتغيّر</h1>
+      <p>بايت: الضوء الأول غيّر شيئًا... الصورة بدأت تتضح، وأشعر أنني بدأت أتطور.</p>
+      <button id="evolve-button" type="button">شاهد تطوري</button>
+    </section>
+
+    <section id="toolbox-scene" hidden>
+      <h2>أدواتك المفتوحة</h2>
+      <p>هذه الأداة تعلمتها في المرحلة السابقة. اضغط عليها لإضافتها إلى الكود.</p>
+
+      <div class="toolbox">
+        <button class="tool-button" data-code="print()" type="button">
+          print()
+        </button>
+      </div>
+
+      <button id="start-variable-lesson-button" type="button">
+        تعلّم الخطوة التالية
+      </button>
+    </section>
+
+    <section id="variable-lesson-scene" hidden>
+      <h2>المتغيرات: ذاكرة بايث</h2>
+      <p>المتغير اسم نحفظ تحته قيمة كي نستخدمها مرة أخرى.</p>
+
+      <pre dir="ltr"><code>light = "first light"
+print(light)</code></pre>
+
+      <p>
+        <code dir="ltr">light</code> هو اسم المتغير،
+        و<code dir="ltr">"first light"</code> هي القيمة التي حفظناها.
+      </p>
+
+      <button id="start-variable-challenge-button" type="button">
+        جرّب بنفسك
+      </button>
+    </section>
+
+    <section id="variable-challenge-scene" hidden>
+      <h2>أظهر أول ملامح العالم</h2>
+      <p>
+        احفظ العبارة <code dir="ltr">The world is forming</code>
+        في متغير اسمه <code dir="ltr">world</code>، ثم اطبع المتغير.
+        يمكنك كتابة <code dir="ltr">print()</code> يدويًا أو اختيارها من القائمة.
+      </p>
+
+      <aside class="toolbox">
+        <h3>أدواتك المفتوحة</h3>
+        <button class="tool-button" data-code="print()" type="button">
+          أضف print()
+        </button>
+      </aside>
+
+      <label for="level2-code-input">اكتب الكود هنا:</label>
+      <textarea id="level2-code-input"
+                dir="ltr"
+                rows="4"
+                spellcheck="false"></textarea>
+
+      <button id="run-level2-code-button" type="button">شغّل الكود</button>
+      <pre id="level2-output" aria-live="polite"></pre>
+    </section>
+
+    <section id="level2-complete-scene" hidden>
+      <h2>بدأ العالم في الظهور</h2>
+      <p>
+        بايت: بعد أول ضوء، بدأت ملامح العالم تظهر.
+        شكرًا لمساعدتي على التطور!
+      </p>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+
+  </main>
+
+  <script src="/scripts/level2.js"></script>
+</body>
+</html>
