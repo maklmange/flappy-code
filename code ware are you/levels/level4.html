@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة الرابعة: مفترق المسارات</title>
+  <link rel="stylesheet" href="/style/level4.css">
+</head>
+<body>
+  <!-- خلفية الأكواد المستمرة من المرحلة السابقة -->
+  <div id="world-code-background" aria-hidden="true">
+    <span>if power &gt;= 3:</span>
+    <span>world = "changing"</span>
+    <span>print(world)</span>
+    <span>def rebuild():</span>
+  </div>
+
+  <main class="game">
+
+    <!-- الجسر يبقى ظاهرًا بين مشاهد المرحلة -->
+    <div id="energy-bridge" class="energy-bridge">
+      <span class="bridge-part">3</span>
+      <span class="bridge-part">1</span>
+      <span class="bridge-part">0</span>
+    </div>
+
+    <section id="bridge-intro-scene">
+      <h1>المرحلة الرابعة: مفترق المسارات</h1>
+      <p>بايت: فتحنا البوابة، لكن الطريق أمامنا يتغير مع طاقتنا.</p>
+      <p>نحتاج خطة تختار الحركة المناسبة لكل حالة.</p>
+      <button id="learn-branches-button" type="button">
+        علّمني كيف أختار
+      </button>
+    </section>
+
+    <section id="branches-lesson-scene" hidden>
+      <h2>ماذا لو لم يتحقق الشرط؟</h2>
+      <p>
+        تعالج <code dir="ltr">elif</code> حالة أخرى،
+        وتعمل <code dir="ltr">else</code> إذا لم يتحقق أي شرط سابق.
+      </p>
+
+      <pre dir="ltr"><code>if energy &gt;= 3:
+    jump()
+elif energy &gt;= 1:
+    cross_carefully()
+else:
+    recharge()</code></pre>
+
+      <p>
+        اللعبة توفر قيمة <code dir="ltr">energy</code>.
+        أما الأوامر مثل <code dir="ltr">jump()</code> فهي أفعال داخل اللعبة.
+      </p>
+
+      <button id="unlock-branches-button" type="button">
+        أضف elif وelse إلى أدواتي
+      </button>
+    </section>
+
+    <section id="bridge-challenge-scene" hidden>
+      <h2>اعبر الجسر</h2>
+      <p>
+        اكتب خطة واحدة تتعامل مع حالات الطاقة الثلاث: 3 ثم 1 ثم 0.
+      </p>
+
+      <div class="energy-cases">
+        <span>الطاقة: 3</span>
+        <span>الطاقة: 1</span>
+        <span>الطاقة: 0</span>
+      </div>
+
+      <aside class="toolbox">
+        <h3>أدواتك المفتوحة</h3>
+        <button class="tool-button" data-tool="print" type="button">print()</button>
+        <button class="tool-button" data-tool="variable" type="button">متغير</button>
+        <button class="tool-button" data-tool="if" type="button">if</button>
+        <button class="tool-button" data-tool="elif" type="button">elif</button>
+        <button class="tool-button" data-tool="else" type="button">else</button>
+
+        <h3>أفعال اللعبة</h3>
+        <button class="tool-button" data-tool="jump" type="button">jump()</button>
+        <button class="tool-button" data-tool="cross" type="button">
+          cross_carefully()
+        </button>
+        <button class="tool-button" data-tool="recharge" type="button">
+          recharge()
+        </button>
+      </aside>
+
+      <label for="level4-code-input">اكتب خطة العبور:</label>
+      <textarea id="level4-code-input"
+                dir="ltr"
+                rows="7"
+                spellcheck="false"></textarea>
+
+      <button id="run-level4-code-button" type="button">شغّل الخطة</button>
+      <p id="level4-feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="level4-complete-scene" hidden>
+      <h2>عبرت بايت الجسر!</h2>
+      <p>بايت: الآن أستطيع التعامل مع أكثر من احتمال. الطريق إلى المواجهة الأخيرة أصبح مفتوحًا.</p>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+
+  </main>
+
+  <script src="/scripts/level4.js"></script>
+</body>
+</html>

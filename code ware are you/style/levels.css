@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0d1117;
+  background-image: linear-gradient(rgba(10, 14, 20, 0.72),
+   rgba(10, 14, 20, 0.85)),
+   url('/assits/imgs/background\ levels.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e6edf3;
+  padding: 20px;
+}
+
+
+.main {
+  width: 100%;
+  max-width: 550px;
+  background: rgba(22, 27, 34, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(126, 231, 135, 0.25);
+  border-radius: 20px;
+  padding: 35px 30px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 198, 255, 0.1);
+  text-align: center;
+  position: relative;
+}
+
+
+.main > a {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  color: #8b949e;
+  text-decoration: none;
+  border: 1px solid rgba(139, 148, 158, 0.3);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.main > a:hover {
+  color: #7ee787;
+  border-color: #7ee787;
+  background: rgba(126, 231, 135, 0.08);
+}
+
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  color: #7ee787;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px rgba(126, 231, 135, 0.45);
+}
+
+
+.description {
+  font-size: 1.05rem;
+  color: #8b949e;
+  margin-bottom: 30px;
+}
+
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+.level-btn {
+  width: 100%;
+  padding: 18px 24px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  font-family: 'Fira Code', 'Consolas', 'Segoe UI', monospace;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(0, 198, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  direction: ltr; /* لضمان ظهور كود بايثون مثل level 1 : hello world باتجاه صحيح */
+}
+
+.level-btn:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 28px rgba(0, 198, 255, 0.7);
+  filter: brightness(1.08);
+}
+
+.level-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+
+.level-btn:disabled {
+  background: rgba(33, 38, 45, 0.9);
+  color: #6e7681;
+  border: 1px dashed rgba(110, 118, 129, 0.4);
+  box-shadow: none;
+  cursor: not-allowed;
+  direction: rtl; 
+}
+
+#reset-progress-button {
+  display: block;
+  margin: 28px auto 0;
+  padding: 11px 20px;
+  border: 1px solid rgba(255, 123, 114, 0.35);
+  border-radius: 10px;
+  color: #ff9b93;
+  background: rgba(248, 81, 73, 0.08);
+  box-shadow: 0 0 14px rgba(248, 81, 73, 0.08);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+#reset-progress-button:hover {
+  border-color: rgba(255, 123, 114, 0.75);
+  background: rgba(248, 81, 73, 0.16);
+  box-shadow: 0 0 20px rgba(248, 81, 73, 0.2);
+  transform: translateY(-2px);
+}
+
+#reset-progress-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#reset-progress-button:focus-visible {
+  outline: 3px solid rgba(255, 123, 114, 0.45);
+  outline-offset: 3px;
+}

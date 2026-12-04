@@ -1,0 +1,379 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #05070a;
+  background-image: radial-gradient(circle at center, #0d1520 0%, #030406 100%);
+  color: #e6edf3;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  direction: rtl;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 1.2s ease;
+}
+
+#matrix-canvas.faded {
+  opacity: 0.12;
+}
+
+#world-code-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  animation: fadeInWorld 1.4s ease forwards;
+}
+
+#world-code-background[hidden] {
+  display: none !important;
+}
+
+#world-code-background span {
+  position: absolute;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgba(0, 198, 255, 0.35);
+  background: rgba(13, 17, 23, 0.65);
+  border: 1px solid rgba(0, 198, 255, 0.25);
+  padding: 8px 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0, 198, 255, 0.18);
+  direction: ltr;
+  animation: floatCode 6s infinite ease-in-out;
+}
+
+#world-code-background span:nth-child(1) {
+  top: 14%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+#world-code-background span:nth-child(2) {
+  top: 22%;
+  right: 12%;
+  color: rgba(126, 231, 135, 0.45);
+  border-color: rgba(126, 231, 135, 0.3);
+  animation-delay: 1.5s;
+}
+
+#world-code-background span:nth-child(3) {
+  bottom: 18%;
+  left: 14%;
+  animation-delay: 3s;
+}
+
+#world-code-background span:nth-child(4) {
+  bottom: 15%;
+  right: 10%;
+  color: rgba(126, 231, 135, 0.45);
+  border-color: rgba(126, 231, 135, 0.3);
+  animation-delay: 4.2s;
+}
+
+.game {
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.game > section {
+  background: rgba(16, 21, 29, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 198, 255, 0.25);
+  border-radius: 20px;
+  padding: 36px 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 198, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInScene 0.6s ease forwards;
+}
+
+.game > section[hidden] {
+  display: none !important;
+}
+
+#arrival-scene {
+  border-color: rgba(0, 198, 255, 0.4);
+  box-shadow: 0 0 40px rgba(0, 198, 255, 0.15);
+}
+
+#arrival-scene h1 {
+  font-size: 1.7rem;
+  color: #79c0ff;
+  text-shadow: 0 0 15px rgba(121, 192, 255, 0.4);
+}
+
+.evolving-burst {
+  animation: evolvePulse 0.85s ease forwards !important;
+}
+
+#evolve-button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00c6ff, #7ee787);
+  color: #05070a;
+  box-shadow: 0 0 25px rgba(0, 198, 255, 0.5);
+  animation: buttonGlow 2.2s infinite ease-in-out;
+}
+
+.toolbox {
+  background: rgba(9, 12, 16, 0.85);
+  border: 1px dashed rgba(126, 231, 135, 0.45);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  animation: popToolbox 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toolbox h3 {
+  width: 100%;
+  font-size: 0.95rem;
+  color: #7ee787;
+  margin-bottom: 2px;
+}
+
+.tool-button {
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  direction: ltr;
+  background: rgba(46, 160, 67, 0.15);
+  color: #7ee787;
+  border: 1px solid #2ea043;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(46, 160, 67, 0.25);
+  transition: all 0.2s ease;
+}
+
+.tool-button:hover {
+  background: #2ea043;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(46, 160, 67, 0.6);
+}
+
+.tool-button:active {
+  transform: scale(0.96);
+}
+
+h2 {
+  font-size: 1.65rem;
+  color: #7ee787;
+  text-shadow: 0 0 12px rgba(126, 231, 135, 0.35);
+}
+
+section p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #c9d1d9;
+}
+
+code {
+  font-family: 'Fira Code', 'Consolas', monospace;
+  background: #0d1117;
+  color: #79c0ff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(121, 192, 255, 0.25);
+  font-size: 0.98rem;
+  display: inline-block;
+}
+
+#variable-lesson-scene pre {
+  background: #090c10;
+  border: 1px solid #30363d;
+  border-left: 4px solid #00c6ff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  overflow-x: auto;
+}
+
+#variable-lesson-scene pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #a5d6ff;
+}
+
+label {
+  font-size: 0.95rem;
+  color: #8b949e;
+  margin-top: 4px;
+}
+
+textarea {
+  width: 100%;
+  background: #090c10;
+  color: #7ee787;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  padding: 14px 16px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+textarea:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 18px rgba(0, 198, 255, 0.25);
+}
+
+#level2-output {
+  background: #010409;
+  border: 1px solid #21262d;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-height: 46px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  color: #7ee787;
+  font-size: 1.05rem;
+  direction: ltr;
+  white-space: pre-wrap;
+}
+
+#level2-output:empty {
+  display: none;
+}
+
+#evolve-button,
+#start-variable-lesson-button,
+#start-variable-challenge-button,
+#run-level2-code-button,
+#level2-complete-scene a {
+  align-self: flex-start;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: inherit;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(0, 198, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#evolve-button {
+  color: #05070a;
+}
+
+#start-variable-lesson-button:hover,
+#start-variable-challenge-button:hover,
+#run-level2-code-button:hover,
+#level2-complete-scene a:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 26px rgba(0, 198, 255, 0.7);
+  filter: brightness(1.08);
+}
+
+#level2-complete-scene {
+  border-color: rgba(126, 231, 135, 0.55);
+  box-shadow: 0 0 50px rgba(126, 231, 135, 0.25);
+  text-align: center;
+  align-items: center;
+}
+
+#level2-complete-scene a {
+  align-self: center;
+  background: linear-gradient(135deg, #2ea043, #238636);
+  box-shadow: 0 0 22px rgba(46, 160, 67, 0.45);
+  margin-top: 8px;
+}
+
+@keyframes fadeInScene {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popToolbox {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(0, 198, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(126, 231, 135, 0.75);
+  }
+}
+
+@keyframes evolvePulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 60px rgba(126, 231, 135, 0.85);
+    border-color: #7ee787;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInWorld {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatCode {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}

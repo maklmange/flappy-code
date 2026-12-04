@@ -1,0 +1,78 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #0d1117; 
+  background-image: linear-gradient(rgba(10, 14, 20, 0.55), rgba(10, 14, 20, 0.7)), url('/assits/background.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  padding: 20px;
+}
+
+h1 {
+  font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 800;
+  color: #7ee787;
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-shadow: 
+    0 0 12px rgba(126, 231, 135, 0.55),
+    0 0 30px rgba(46, 160, 67, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.8);
+  animation: floatTitle 3s ease-in-out infinite;
+}
+
+.start-btn {
+  padding: 16px 44px;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 
+    0 0 20px rgba(0, 198, 255, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 32px rgba(0, 198, 255, 0.85);
+  filter: brightness(1.1);
+}
+
+.start-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 0 14px rgba(0, 198, 255, 0.45);
+}
+
+
+@keyframes floatTitle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+a.start-btn {
+  display: inline-block;
+  text-decoration: none;
+}

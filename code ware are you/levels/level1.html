@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>level1</title>
+    <link rel="stylesheet" href="/style/level1.css">
+</head>
+<body>
+    <canvas id="matrix-canvas" hidden></canvas>
+    <main class="game">
+        <section id = "wake-up">
+            <h1>اول الضوء</h1>
+            <p id ="wake_up_p">هل من أحد هنا؟ أرجوكم... أجيبوني</p>
+            <button id="wake_up_btn" class="wake_up_btn">اجب</button>
+        </section>
+        <section id="intro" hidden>
+            <p>
+                بايت: الحمد لله ...لست وحدي
+            </p>
+            <p>
+                اسمي بايت كنت في يوم ما لغه برمجه رائعه كانت لي مميزات رائعه لاكن الزمن لا يرحم 
+                وها انا المميزات التي كانت تميزني صارت قديمه و سيه و في النهايه تدمرت 
+                انا اعرف عيوبي و اريد التغير هل تساعدني علي ذالك 
+            </p>
+            <p>
+                ساعدني و في المقابل سأعلمك البرمجه هل تقبل
+            </p>
+            <button id="accept_btn" class="accept_btn">سأساعدك</button>
+        </section>
+        <section id="first-code" hidden>
+            <h2>اعد اول رساله للعالم </h2>
+            <p>اكتب هذا السطر </p>
+            <code dir="ltr">print("Hello World")</code>
+            <label for="frist_code">اكتب الكود هنا</label>
+            <textarea id="first-code-input"
+                dir="ltr"
+                rows="2"
+                spellcheck="false"></textarea>
+            <button id="run-first-code-button" type="button">شغّل الكود</button>
+            <pre id="first-code-output" aria-live="polite"></pre>
+            <button id="continue-to-explanation" type="button" hidden>تابع</button>
+        </section>
+        <section id="explanation-scene" hidden>
+            <h2>كيف يعمل السطر؟</h2>
+            <p><code dir="ltr">print</code> تطلب من بايثون عرض شيء.</p>
+            <p>الأقواس <code dir="ltr">()</code> تحتوي على الشيء الذي نريد عرضه.</p>
+            <p><code dir="ltr">"Hello World"</code> هو النص الذي سيظهر.</p>
+            <button id="repeat-challenge-button" type="button">سأكتب السطر بنفسي</button>
+        </section>
+        <section id="repeat-code-scene" hidden>
+            <h2>دورك الآن</h2>
+            <p>اكتب السطر الذي تعلمته من ذاكرتك:</p>
+
+            <label for="repeat-code-input">اكتب الكود هنا:</label>
+            <textarea id="repeat-code-input"
+                dir="ltr"
+                rows="2"
+                spellcheck="false"></textarea>
+
+            <button id="check-repeat-button" type="button">تحقق</button>
+            <p id="repeat-feedback" aria-live="polite"></p>
+        </section>
+        <section id="complete-scene" hidden>
+            <h2>عاد أول ضوء!</h2>
+            <p>بايت: أتمنى أن نساعد بعضنا البعض. أنت تساعدني على بناء عالمي، وأنا أعلّمك البرمجة.</p>
+            <a href="../levels.html">العودة إلى المراحل</a>
+        </section>
+
+    </main>
+    <script src="/scripts/level1.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة الخامسة: البرنامج الخبيث</title>
+  <link rel="stylesheet" href="../style/level5.css">
+</head>
+<body>
+  <div id="world-code-background" aria-hidden="true">
+    <span>world = "forming"</span>
+    <span>if energy &gt;= 3:</span>
+    <span>print(world)</span>
+    <span>rebuild()</span>
+  </div>
+
+  <div id="victory-code-background" hidden aria-hidden="true">
+    <span>world = "alive"</span>
+    <span>print("Byte is safe")</span>
+    <span>if boss_state == "exposed":</span>
+    <span>attack()</span>
+    <span>elif boss_state == "charging":</span>
+    <span>defend()</span>
+    <span>else:</span>
+    <span>recharge()</span>
+    <span>energy = 5</span>
+    <span>world = "changing"</span>
+    <span>print(world)</span>
+    <span>rebuild()</span>
+  </div>
+
+  <main class="game">
+
+    <section id="boss-intro-scene">
+      <h1>المرحلة الخامسة: البرنامج الخبيث</h1>
+      <p>بايت: انتبه! هناك برنامج خبيث يحاول التهامي وابتلاع أجزاء العالم.</p>
+      <p>كل حل صحيح يضعفه. ساعدني على الصمود خمس جولات!</p>
+      <button id="start-boss-fight-button" type="button">ابدأ المواجهة</button>
+    </section>
+
+    <section id="boss-fight-scene" hidden>
+      <h2>المواجهة الأخيرة</h2>
+
+      <div class="boss-arena">
+        <div id="boss-visual" class="boss-visual" aria-label="البرنامج الخبيث">
+          <span>GLITCH</span>
+        </div>
+
+        <p id="boss-health-label">قوة العدو: 5 / 5</p>
+        <div class="boss-health-bar"
+             role="progressbar"
+             aria-label="قوة البرنامج الخبيث"
+             aria-valuemin="0"
+             aria-valuemax="5"
+             aria-valuenow="5">
+          <div id="boss-health-fill"></div>
+        </div>
+      </div>
+
+      <p id="round-number">الجولة 1 من 5</p>
+
+      <div id="round-indicators" aria-label="التقدم في القتال">
+        <span class="round-dot active"></span>
+        <span class="round-dot"></span>
+        <span class="round-dot"></span>
+        <span class="round-dot"></span>
+        <span class="round-dot"></span>
+      </div>
+
+      <p id="round-prompt">اكتب رسالة باستخدام print() لتشتيت العدو.</p>
+      <p id="round-hint"></p>
+
+      <aside class="toolbox">
+        <h3>أدواتك البرمجية</h3>
+        <button class="tool-button" data-tool="print" type="button">print()</button>
+        <button class="tool-button" data-tool="variable" type="button">متغير</button>
+        <button class="tool-button" data-tool="if" type="button">if</button>
+        <button class="tool-button" data-tool="elif" type="button">elif</button>
+        <button class="tool-button" data-tool="else" type="button">else</button>
+
+        <h3>أفعال القتال</h3>
+        <button class="tool-button" data-tool="attack" type="button">attack()</button>
+        <button class="tool-button" data-tool="defend" type="button">defend()</button>
+        <button class="tool-button" data-tool="recharge" type="button">recharge()</button>
+      </aside>
+
+      <label for="boss-code-input">اكتب كود هذه الجولة:</label>
+      <textarea id="boss-code-input"
+                dir="ltr"
+                rows="5"
+                spellcheck="false"></textarea>
+
+      <button id="run-boss-code-button" type="button">شغّل الكود</button>
+      <p id="boss-feedback" aria-live="polite"></p>
+      <pre id="solution-box" dir="ltr" hidden><code></code></pre>
+    </section>
+
+    <section id="boss-defeat-scene" hidden>
+      <h2>التهم البرنامج الخبيث بايت!</h2>
+      <p>بايت: أخطأنا ثلاث مرات في هذه الجولة ولم نتمكن من صد الهجوم في الوقت المناسب.</p>
+      <div class="scene-actions">
+        <button id="retry-level5-button" type="button">إعادة المستوى</button>
+        <a href="../levels.html">العودة إلى المراحل</a>
+      </div>
+    </section>
+
+    <section id="boss-victory-scene" hidden>
+      <h2>انتصرت!</h2>
+      <p>بايت: لقد هزمت البرنامج الخبيث! انظر، العالم يمتلئ بالكود من جديد.</p>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+
+  </main>
+
+  <script src="../scripts/level5.js"></script>
+</body>
+</html>

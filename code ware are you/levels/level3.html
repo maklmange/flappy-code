@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة الثالثة: بوابة القرار</title>
+  <link rel="stylesheet" href="../style/level3.css">
+</head>
+<body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <div id="living-code-background" hidden aria-hidden="true">
+    <span>if power &gt;= 3:</span>
+    <span>world = "changing"</span>
+    <span>print(world)</span>
+    <span>def rebuild():</span>
+  </div>
+
+  <main class="game">
+    <!-- البوابة خارج المشاهد كي تظل ظاهرة أثناء التحدي -->
+    <div id="gate" class="gate">
+      <span id="gate-status">[ LOCKED ]</span>
+    </div>
+
+    <section id="gate-intro-scene">
+      <h1>المرحلة الثالثة: بوابة القرار</h1>
+      <p>بايت: وصلنا إلى بوابة تمنعنا من التقدم.</p>
+      <p>تحتاج البوابة إلى طاقة كافية كي تُفتح.</p>
+      <button id="learn-if-button" type="button">علّمني كيف أفتحها</button>
+    </section>
+
+    <section id="if-lesson-scene" hidden>
+      <h2>علّم الكود أن يتخذ قرارًا</h2>
+      <p>نستخدم <code dir="ltr">if</code> لتنفيذ أمر عندما يتحقق شرط.</p>
+      <p>لدينا طاقة مقدارها 3، وهذا مثال على الشرط:</p>
+
+      <pre dir="ltr"><code>power = 3
+
+if power &gt;= 3:
+    open_gate()</code></pre>
+
+      <p>
+        <code dir="ltr">open_gate()</code> أمر خاص باللعبة يفتح البوابة.
+        لاحظ المسافة البادئة قبل الأمر.
+      </p>
+
+      <button id="unlock-if-button" type="button">أضف if إلى أدواتي</button>
+    </section>
+
+    <section id="gate-challenge-scene" hidden>
+      <h2>افتح البوابة</h2>
+      <p>استخدم شرطًا للتحقق من الطاقة، ثم افتح البوابة.</p>
+      <p id="power-status">الطاقة: 3 / 3</p>
+
+      <aside class="toolbox">
+        <h3>أدواتك المفتوحة</h3>
+        <button class="tool-button" data-tool="print" type="button">print()</button>
+        <button class="tool-button" data-tool="variable" type="button">متغير</button>
+        <button class="tool-button" data-tool="if" type="button">if</button>
+
+        <h3>أوامر العالم</h3>
+        <button class="tool-button" data-tool="open-gate" type="button">
+          open_gate()
+        </button>
+      </aside>
+
+      <label for="level3-code-input">اكتب الكود هنا:</label>
+      <textarea id="level3-code-input"
+                dir="ltr"
+                rows="5"
+                spellcheck="false">power = 3</textarea>
+
+      <button id="run-level3-code-button" type="button">شغّل الكود</button>
+      <p id="level3-feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="world-reveal-scene" hidden>
+      <h2>البوابة انفتحت</h2>
+      <p>بايت: الأكواد بدأت تتحرك وتبني عالمًا جديدًا. لقد ساعدتني على التطور!</p>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+  </main>
+
+  <script src="../scripts/level3.js"></script>
+</body>
+</html>
