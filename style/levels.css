@@ -12,7 +12,7 @@ body {
   background-color: #0d1117;
   background-image: linear-gradient(rgba(10, 14, 20, 0.72),
    rgba(10, 14, 20, 0.85)),
-   url('/assits/imgs/background\ levels.jpg');
+   url('../assits/imgs/background%20levels.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -145,5 +145,27 @@ section {
 
 #reset-progress-button:focus-visible {
   outline: 3px solid rgba(255, 123, 114, 0.45);
+  outline-offset: 3px;
+}
+.main > .practice-link {
+  color: #7ee787;
+  background: rgba(13, 17, 23, 0.78);
+  border-color: rgba(126, 231, 135, 0.4);
+  box-shadow: 0 0 14px rgba(126, 231, 135, 0.12);
+  font-weight: 600;
+}
+
+.main > .practice-link:hover {
+  color: #b7f7be;
+  border-color: #7ee787;
+  background: rgba(46, 160, 67, 0.14);
+  box-shadow: 0 0 20px rgba(126, 231, 135, 0.24);
+  transform: translateY(-2px);
+}
+
+.practice-link:focus-visible,
+.editor-nav a:focus-visible,
+#run-code-button:focus-visible {
+  outline: 3px solid rgba(121, 192, 255, 0.7);
   outline-offset: 3px;
 }

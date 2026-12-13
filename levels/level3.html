@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المرحلة الثالثة: بوابة القرار</title>
-  <link rel="stylesheet" href="style/level3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+<link rel="stylesheet" href="../style/level3.css">
+<link rel="stylesheet" href="../style/code-editor.css">
 </head>
 <body>
   <canvas id="matrix-canvas" aria-hidden="true"></canvas>
@@ -49,14 +51,14 @@ if power &gt;= 3:
 
     <section id="gate-challenge-scene" hidden>
       <h2>افتح البوابة</h2>
-      <p>استخدم شرطًا للتحقق من الطاقة، ثم افتح البوابة.</p>
+      <p>الطاقة موجودة في المتغير power الذي توفره اللعبة. استخدم if للتحقق أنها 3 أو أكثر، ثم نفّذ open_gate().</p>
       <p id="power-status">الطاقة: 3 / 3</p>
 
       <aside class="toolbox">
         <h3>أدواتك المفتوحة</h3>
         <button class="tool-button" data-tool="print" type="button">print()</button>
-        <button class="tool-button" data-tool="variable" type="button">متغير</button>
-        <button class="tool-button" data-tool="if" type="button">if</button>
+        <button class="tool-button" data-tool="variable" data-code="power" type="button">power</button>
+        <button class="tool-button" data-tool="if" data-code="if power &gt;= 3:&#10;    " type="button">if power &gt;= 3</button>
 
         <h3>أوامر العالم</h3>
         <button class="tool-button" data-tool="open-gate" type="button">
@@ -68,19 +70,26 @@ if power &gt;= 3:
       <textarea id="level3-code-input"
                 dir="ltr"
                 rows="5"
-                spellcheck="false">power = 3</textarea>
+                spellcheck="false"></textarea>
 
       <button id="run-level3-code-button" type="button">شغّل الكود</button>
       <p id="level3-feedback" aria-live="polite"></p>
+      <div id="level3-solution-box" class="python-solution-box" hidden><p>الحل المقترح:</p><pre class="python-solution"><code></code></pre><button id="use-level3-solution" class="python-solution-use" type="button" hidden>ضع الحل في المحرر</button></div>
     </section>
 
     <section id="world-reveal-scene" hidden>
       <h2>البوابة انفتحت</h2>
       <p>بايت: الأكواد بدأت تتحرك وتبني عالمًا جديدًا. لقد ساعدتني على التطور!</p>
-      <a href="levels.html">العودة إلى المراحل</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
     </section>
   </main>
 
-  <script src="scripts/level3.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+<script src="../scripts/python-editor.js"></script>
+<script src="../scripts/python-runtime.js"></script>
+<script src="../scripts/level3.js"></script>
 </body>
 </html>
+
+

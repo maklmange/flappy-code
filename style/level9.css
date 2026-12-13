@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Level 9: Sector Stabilization Plan (خطة تثبيت القطاعات) - Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-deep: #070b14;
+  --bg-surface: #0e1627;
+  --bg-elevated: #142038;
+  --bg-code: #080d18;
+  --border-subtle: rgba(125, 211, 252, 0.16);
+  --border-accent: rgba(56, 189, 248, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #38bdf8;
+  --accent-cyan: #22d3ee;
+  --accent-gold: #facc15;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-danger: #f87171;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition-fast: 0.2s ease;
+}
+
+/* احترام خاصية hidden فوق أي display مخصص */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(56, 189, 248, 0.12), transparent 52%),
+    radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.08), transparent 55%),
+    linear-gradient(180deg, rgba(7, 11, 20, 0.92) 0%, rgba(10, 16, 30, 0.97) 100%);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* أكواد العالم في الخلفية */
+#world-code-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.13;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: clamp(0.8rem, 1.25vw, 1rem);
+  color: var(--accent-cyan);
+  direction: ltr;
+}
+
+#world-code-background span {
+  position: absolute;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border: 1px dashed rgba(56, 189, 248, 0.22);
+  border-radius: var(--radius-sm);
+  animation: floatCode 13s ease-in-out infinite;
+}
+
+#world-code-background span:nth-child(1) { top: 8%;  left: 5%;  color: var(--accent-gold); animation-delay: 0s; }
+#world-code-background span:nth-child(2) { top: 18%; right: 6%; animation-delay: -2s; }
+#world-code-background span:nth-child(3) { top: 30%; left: 4%;  color: var(--accent-emerald); animation-delay: -4s; }
+#world-code-background span:nth-child(4) { top: 42%; right: 5%; color: var(--accent-amber); animation-delay: -6s; }
+#world-code-background span:nth-child(5) { bottom: 34%; left: 6%; color: var(--accent-emerald); animation-delay: -8s; }
+#world-code-background span:nth-child(6) { bottom: 24%; right: 7%; color: var(--accent-emerald); animation-delay: -10s; }
+#world-code-background span:nth-child(7) { bottom: 14%; left: 5%; color: var(--accent-emerald); animation-delay: -5s; }
+#world-code-background span:nth-child(8) { bottom: 6%;  right: 8%; animation-delay: -9s; }
+
+@keyframes floatCode {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+/* الحاوية الرئيسية للمرحلة */
+.game {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100% - 2rem);
+  margin: 2rem auto 3.5rem;
+}
+
+.game > section {
+  background: linear-gradient(160deg, var(--bg-surface) 0%, rgba(14, 22, 39, 0.93) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.4rem);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  animation: sceneFadeIn 0.35s ease;
+}
+
+@keyframes sceneFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  text-align: center;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+  margin-bottom: 1.15rem;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  border-inline-start: 4px solid var(--accent-gold);
+  padding-inline-start: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  color: var(--accent-blue);
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  font-size: 1.02rem;
+}
+
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--accent-gold);
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+
+pre {
+  margin: 0.85rem 0 1.1rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* خطوات الدرس وملاحظة الإزاحة */
+.lesson-steps {
+  margin: 0.75rem 0 1.15rem;
+  padding-inline-start: 1.4rem;
+  color: var(--text-primary);
+}
+
+.lesson-steps li {
+  margin-bottom: 0.55rem;
+}
+
+.indent-note {
+  background-color: rgba(56, 189, 248, 0.09);
+  border-inline-start: 4px solid var(--accent-cyan);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: #bae6fd;
+  font-size: 0.96rem;
+}
+
+label {
+  display: block;
+  margin: 0.85rem 0 0.45rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+textarea {
+  width: 100%;
+  background-color: var(--bg-code);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+/* تخصيص محرر CodeMirror */
+.CodeMirror {
+  height: auto;
+  min-height: 210px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code) !important;
+  color: var(--text-primary) !important;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.96rem;
+  padding: 0.35rem 0;
+}
+
+.CodeMirror-gutters {
+  background: #060a12 !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.15) !important;
+}
+
+.CodeMirror-cursor {
+  border-left: 2px solid var(--accent-gold) !important;
+}
+
+/* بطاقات القطاعات الثلاثة */
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+}
+
+.sector-card {
+  background-color: var(--bg-code);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sector-card h2,
+.sector-card h3 {
+  direction: ltr;
+  border: none;
+  padding: 0;
+  margin: 0 0 0.45rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 1.15rem;
+  color: var(--accent-cyan);
+}
+
+.sector-card p {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.sector-card strong {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 1.3rem;
+}
+
+.sector-card span {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.sector-unstable {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: radial-gradient(circle at top, rgba(248, 113, 113, 0.14), rgba(8, 13, 24, 0.96) 78%);
+  box-shadow: 0 0 18px rgba(248, 113, 113, 0.16);
+}
+
+.sector-unstable strong {
+  color: var(--accent-danger);
+}
+
+.sector-unstable span {
+  color: #fecaca;
+  background-color: rgba(248, 113, 113, 0.16);
+}
+
+.sector-stabilizing {
+  border-color: rgba(251, 191, 36, 0.6);
+  background: radial-gradient(circle at top, rgba(251, 191, 36, 0.16), rgba(8, 13, 24, 0.96) 78%);
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.24);
+  transform: translateY(-2px);
+}
+
+.sector-stabilizing strong {
+  color: var(--accent-amber);
+}
+
+.sector-stabilizing span {
+  color: #fde68a;
+  background-color: rgba(251, 191, 36, 0.18);
+}
+
+.sector-stable {
+  border-color: rgba(52, 211, 153, 0.65);
+  background: radial-gradient(circle at top, rgba(52, 211, 153, 0.18), rgba(8, 28, 26, 0.96) 78%);
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.28);
+}
+
+.sector-stable strong {
+  color: var(--accent-emerald);
+}
+
+.sector-stable span {
+  color: #a7f3d0;
+  background-color: rgba(52, 211, 153, 0.18);
+}
+
+/* صندوق الأدوات */
+.toolbox {
+  background-color: rgba(20, 32, 56, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1.15rem 0;
+}
+
+.toolbox .tool-button {
+  margin: 0.3rem 0.25rem;
+}
+
+/* الأزرار والروابط */
+button,
+.game a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.2rem;
+  border: 1px solid transparent;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+button:hover,
+.game a:hover {
+  transform: translateY(-1px);
+}
+
+button:active,
+.game a:active {
+  transform: translateY(0);
+}
+
+#start-level9-button,
+#continue-to-function-demo-button,
+#run-function-demo-button,
+#continue-to-parameters-button,
+#continue-to-sector-challenge-button,
+#run-level9-code-button,
+.game a[href*="level10"] {
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #04101c;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.25);
+}
+
+#start-level9-button:hover,
+#continue-to-function-demo-button:hover,
+#run-function-demo-button:hover,
+#continue-to-parameters-button:hover,
+#continue-to-sector-challenge-button:hover,
+#run-level9-code-button:hover,
+.game a[href*="level10"]:hover {
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.42);
+}
+
+.tool-button,
+#insert-function-call-button,
+#insert-level9-example-button,
+#use-level9-solution-button {
+  background-color: var(--bg-elevated);
+  color: var(--accent-gold);
+  border-color: rgba(250, 204, 21, 0.32);
+}
+
+.tool-button:hover,
+#insert-function-call-button:hover,
+#insert-level9-example-button:hover,
+#use-level9-solution-button:hover {
+  background-color: rgba(250, 204, 21, 0.14);
+  border-color: var(--accent-gold);
+}
+
+#reset-level9-code-button,
+.game a[href*="levels.html"] {
+  background-color: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+#reset-level9-code-button:hover,
+.game a[href*="levels.html"]:hover {
+  color: var(--text-primary);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+/* التلميحات والمخرجات والمحاولات */
+#function-demo-hint,
+#level9-feedback {
+  font-weight: 600;
+  color: var(--accent-amber);
+  min-height: 1.5rem;
+}
+
+#level9-attempt-count {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+#function-demo-output,
+#level9-output {
+  background-color: #050811;
+  border-inline-start: 4px solid var(--accent-emerald);
+  color: var(--accent-emerald);
+  min-height: 2.75rem;
+}
+
+#level9-solution-box {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius-md);
+}
+
+/* مشهد النهاية وإشارة الزعيم */
+#level9-complete-scene {
+  text-align: center;
+}
+
+#level9-complete-scene h2 {
+  border: none;
+  padding: 0;
+  color: var(--accent-emerald);
+}
+
+.boss-signal-alert {
+  display: inline-block;
+  direction: ltr;
+  margin: 0.65rem auto 1.15rem;
+  padding: 0.6rem 1.15rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-weight: 700;
+  color: var(--accent-danger);
+  background-color: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  border-radius: var(--radius-sm);
+  animation: alertPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(248, 113, 113, 0.3);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 6px rgba(248, 113, 113, 0.1);
+  }
+}
+
+#level9-complete-scene a {
+  margin: 0.5rem 0.35rem 0;
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 720px) {
+  .sector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .game {
+    width: calc(100% - 1rem);
+    margin: 1rem auto 2.5rem;
+  }
+
+  button,
+  .game a {
+    width: 100%;
+  }
+
+  .editor-actions {
+    flex-direction: column;
+  }
+}

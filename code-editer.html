@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محرر بايثون | Flappy Code</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="./style/code-editor.css">
+  <link rel="stylesheet" href="./style/code-editer.css">
+</head>
+<body>
+  <main class="practice-page">
+    <nav class="editor-nav" aria-label="روابط الصفحات">
+      <a href="./index.html">الصفحة الرئيسية</a>
+      <a href="./levels.html">صفحة المراحل</a>
+    </nav>
+
+    <section class="practice-card">
+      <h1>محرر كود بايثون</h1>
+
+      <label for="python-code-input">اكتب الكود هنا:</label>
+      <textarea id="python-code-input"
+                dir="ltr"
+                rows="12"
+                spellcheck="false"></textarea>
+
+      <button id="run-code-button" type="button">شغّل الكود</button>
+
+      <section class="terminal" aria-labelledby="terminal-title">
+        <h2 id="terminal-title">الترمنل</h2>
+        <pre id="terminal-output" dir="ltr" aria-live="polite">ستظهر نتيجة تشغيل الكود هنا.</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+  <script src="./scripts/python-editor.js"></script>
+  <script src="./scripts/python-runtime.js"></script>
+  <script src="./scripts/code-editer.js"></script>
+</body>
+</html>

@@ -11,7 +11,8 @@ body {
   justify-content: center;
   align-items: center;
   background-color: #0d1117; 
-  background-image: linear-gradient(rgba(10, 14, 20, 0.55), rgba(10, 14, 20, 0.7)), url('../assits/background.jpg'); 
+  background-image: linear-gradient(rgba(10, 14, 20, 0.55), rgba(10, 14, 20, 0.7)),
+   url('../assits/background.jpg'); 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -75,4 +76,36 @@ h1 {
 a.start-btn {
   display: inline-block;
   text-decoration: none;
+}
+
+.code-btn{
+  padding: 16px 44px;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 
+    0 0 20px rgba(0, 198, 255, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.code-btn:hover{
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 32px rgba(0, 198, 255, 0.85);
+  filter: brightness(1.1);
+}
+
+a.code-btn{
+  display: inline-block;
+  text-decoration: none;
+}
+
+.code-btn:active{
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 0 14px rgba(0, 198, 255, 0.45);
 }

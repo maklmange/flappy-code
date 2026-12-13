@@ -30,6 +30,36 @@ const levels = [
     number: 5,
     title: "level 5 : boss fight",
     path: "./levels/level5.html"
+  },
+  {
+    id: "level-6",
+    number: 6,
+    path:"./levels/level6.html",
+    title: "level 6 type of date and math"
+  },
+  {
+    id: "level-7",
+    number: 7,
+    title: "level 7 for and input",
+    path: "./levels/level7.html"
+  },
+  {
+    id: "level-8",
+    number: 8,
+    title: "level 8 while loops",
+    path: "./levels/level8.html"
+  },
+  {
+    id: "level-9",
+    number: 9,
+    title: "level 9 def",
+    path: "./levels/level9.html"
+  },
+  {
+    id: "level-10",
+    number: 10,
+    title: "level 10 boss fight 2",
+    path: "./levels/level10.html"
   }
 ];
 

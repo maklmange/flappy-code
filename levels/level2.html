@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>level 2 : variables</title>
-  <link rel="stylesheet" href="style/level2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+<link rel="stylesheet" href="../style/level2.css">
+<link rel="stylesheet" href="../style/code-editor.css">
 </head>
 <body>
   <!-- خلفية الماتركس في بداية المرحلة -->
@@ -71,6 +73,7 @@ print(light)</code></pre>
         <button class="tool-button" data-code="print()" type="button">
           أضف print()
         </button>
+        <button class="tool-button" data-tool="variable" data-code='world = "The world is forming"' type="button">أضف world</button>
       </aside>
 
       <label for="level2-code-input">اكتب الكود هنا:</label>
@@ -81,6 +84,7 @@ print(light)</code></pre>
 
       <button id="run-level2-code-button" type="button">شغّل الكود</button>
       <pre id="level2-output" aria-live="polite"></pre>
+      <div id="level2-solution-box" class="python-solution-box" hidden><p>الحل المقترح:</p><pre class="python-solution"><code></code></pre><button id="use-level2-solution" class="python-solution-use" type="button" hidden>ضع الحل في المحرر</button></div>
     </section>
 
     <section id="level2-complete-scene" hidden>
@@ -89,11 +93,17 @@ print(light)</code></pre>
         بايت: بعد أول ضوء، بدأت ملامح العالم تظهر.
         شكرًا لمساعدتي على التطور!
       </p>
-      <a href="levels.html">العودة إلى المراحل</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
     </section>
 
   </main>
 
-  <script src="scripts/level2.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+<script src="../scripts/python-editor.js"></script>
+<script src="../scripts/python-runtime.js"></script>
+<script src="../scripts/level2.js"></script>
 </body>
 </html>
+
+

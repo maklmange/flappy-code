@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة العاشرة: قلب الشفرة الخبيثة</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="../style/code-editor.css">
+  <link rel="stylesheet" href="../style/level10.css">
+</head>
+<body>
+  <!-- أكواد العالم تحيط بمركز المواجهة -->
+  <div id="world-code-background" aria-hidden="true">
+    <span>core = "compromised"</span>
+    <span>if boss_state == "exposed":</span>
+    <span>attack()</span>
+    <span>elif boss_state == "charging":</span>
+    <span>defend()</span>
+    <span>else:</span>
+    <span>recharge()</span>
+    <span>while shield &gt; 0:</span>
+    <span>shield -= 1</span>
+    <span>def final_strike():</span>
+    <span>print("Core restored")</span>
+    <span>rebuild()</span>
+  </div>
+
+  <main class="game">
+    <!-- مقدمة الزعيم -->
+    <section id="final-boss-intro-scene">
+      <h1>المرحلة العاشرة: قلب الشفرة الخبيثة</h1>
+      <p>بايت: وصلت الشفرة الخبيثة إلى قلب الطاقة. هذه آخر مواجهة، وسنحتاج إلى كل ما تعلمته كي نوقفها.</p>
+      <div class="boss-visual" id="final-boss-intro-visual" aria-label="قلب الشفرة الخبيثة">
+        <span>CORE MALWARE</span>
+      </div>
+      <p>لديك ثلاث فرص. كل كود غير صحيح يستهلك فرصة، وكل حل صحيح يكسر طبقة من درع الزعيم.</p>
+      <button id="start-final-boss-button" type="button">ابدأ المواجهة</button>
+    </section>
+
+    <!-- ساحة القتال: ست جولات -->
+    <section id="final-boss-fight-scene" hidden>
+      <header class="battle-header">
+        <h2 id="round-title">الجولة 1 من 6</h2>
+        <p id="round-progress-label" aria-live="polite">التقدم: 1 من 6</p>
+      </header>
+
+      <div class="boss-arena">
+        <div id="final-boss-visual" class="boss-visual" aria-label="الزعيم">
+          <span>CORE MALWARE</span>
+        </div>
+        <p id="boss-health-label">درع الزعيم: 6 / 6</p>
+        <div id="boss-health-bar" class="boss-health-bar" role="progressbar" aria-label="درع الزعيم" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6">
+          <div id="boss-health-fill"></div>
+        </div>
+        <div id="shield-layer-list" class="shield-layer-list" aria-label="طبقات درع الزعيم">
+          <span id="shield-layer-1" class="shield-layer active" aria-label="طبقة الدرع الأولى"></span>
+          <span id="shield-layer-2" class="shield-layer active" aria-label="طبقة الدرع الثانية"></span>
+          <span id="shield-layer-3" class="shield-layer active" aria-label="طبقة الدرع الثالثة"></span>
+          <span id="shield-layer-4" class="shield-layer active" aria-label="طبقة الدرع الرابعة"></span>
+          <span id="shield-layer-5" class="shield-layer active" aria-label="طبقة الدرع الخامسة"></span>
+          <span id="shield-layer-6" class="shield-layer active" aria-label="طبقة الدرع السادسة"></span>
+        </div>
+      </div>
+
+      <div class="lives-panel" aria-label="فرص بايت المتبقية">
+        <span>فرص بايت:</span>
+        <span id="life-1" class="life-icon" aria-label="الفرصة الأولى">♥</span>
+        <span id="life-2" class="life-icon" aria-label="الفرصة الثانية">♥</span>
+        <span id="life-3" class="life-icon" aria-label="الفرصة الثالثة">♥</span>
+        <span id="lives-left-label" aria-live="polite">3 من 3</span>
+      </div>
+
+      <div class="round-objective">
+        <h3 id="round-name">تشغيل سلاح الطاقة</h3>
+        <p id="round-prompt">سيظهر هنا هدف الجولة وتعليماتها.</p>
+        <p id="round-hint" aria-live="polite"></p>
+      </div>
+
+      <!-- حالات الزعيم في الجولة الثانية والأخيرة -->
+      <div id="boss-state-controls" class="boss-state-controls" hidden>
+        <p>اختر حالة الزعيم لاختبار شرطك:</p>
+        <button class="boss-state-button" data-boss-state="exposed" type="button">مكشوف: exposed</button>
+        <button class="boss-state-button" data-boss-state="charging" type="button">يشحن: charging</button>
+        <button class="boss-state-button" data-boss-state="hidden" type="button">محمي: hidden</button>
+        <p id="selected-boss-state" aria-live="polite">حالة الزعيم: exposed</p>
+      </div>
+
+      <!-- إدخال للاستخدام في جولات input() -->
+      <div id="boss-input-panel" class="boss-input-panel" hidden>
+        <label for="boss-input-value">قيمة الإدخال للجولة:</label>
+        <input id="boss-input-value" type="number" min="1" max="6" value="3" inputmode="numeric">
+        <p id="boss-input-status" aria-live="polite"></p>
+      </div>
+
+      <aside class="toolbox" aria-label="أدوات الجولة الحالية">
+        <h3>أدوات الجولة</h3>
+        <div id="round-toolbox"></div>
+      </aside>
+
+      <label for="level10-code-input">اكتب كود الهجوم:</label>
+      <textarea id="level10-code-input" dir="ltr" rows="9" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button id="insert-round-example-button" type="button" title="يظهر بعد محاولتين خاطئتين" hidden>إظهار الحل المساعد</button>
+        <button id="reset-round-code-button" type="button">مسح الكود</button>
+        <button id="run-round-code-button" type="button">شغّل الكود</button>
+      </div>
+      <p id="boss-attempt-feedback" aria-live="polite"></p>
+      <pre id="boss-round-output" dir="ltr" aria-live="polite"></pre>
+    </section>
+
+    <!-- قوالب الأدوات التي يعرضها JavaScript حسب الجولة -->
+    <template id="tools-round-1">
+      <button class="tool-button" data-code="power = int(input())" type="button">input مع int</button>
+      <button class="tool-button" data-code="boost = 1.5" type="button">عدد عشري</button>
+      <button class="tool-button" data-code="print()" type="button">print()</button>
+      <button class="tool-button" data-code=" + " type="button">+</button>
+      <button class="tool-button" data-code=" * " type="button">*</button>
+    </template>
+    <template id="tools-round-2">
+      <button class="tool-button" data-code='if boss_state == "exposed":&#10;    ' type="button">if</button>
+      <button class="tool-button" data-code='elif boss_state == "charging":&#10;    ' type="button">elif</button>
+      <button class="tool-button" data-code="else:&#10;    " type="button">else</button>
+      <button class="tool-button" data-code="    attack()" type="button">attack()</button>
+      <button class="tool-button" data-code="    defend()" type="button">defend()</button>
+      <button class="tool-button" data-code="    recharge()" type="button">recharge()</button>
+    </template>
+    <template id="tools-round-3">
+      <button class="tool-button" data-code="shots = int(input())" type="button">input مع int</button>
+      <button class="tool-button" data-code="for shot in range(shots):&#10;    " type="button">for مع range</button>
+      <button class="tool-button" data-code="    attack()" type="button">attack() داخل الحلقة</button>
+    </template>
+    <template id="tools-round-4">
+      <button class="tool-button" data-code="while shield &gt; 0:&#10;    " type="button">while</button>
+      <button class="tool-button" data-code="    attack()&#10;    shield -= 1" type="button">الهجوم وإنقاص الدرع</button>
+    </template>
+    <template id="tools-round-5">
+      <button class="tool-button" data-code="def strike_sector(sector, hits):&#10;    " type="button">def مع معاملات</button>
+      <button class="tool-button" data-code="    for hit in range(hits):&#10;        attack()" type="button">for داخل الدالة</button>
+      <button class="tool-button" data-code='strike_sector("left", 2)' type="button">استدعاء الدالة</button>
+    </template>
+    <template id="tools-round-6">
+      <button class="tool-button" data-code="power = int(input()) * 2" type="button">إدخال وحساب</button>
+      <button class="tool-button" data-code="def final_strike(state, power, shots):&#10;    " type="button">تعريف الضربة النهائية</button>
+      <button class="tool-button" data-code='if state == "exposed" and power &gt;= 6:&#10;    ' type="button">شرط الهجوم</button>
+      <button class="tool-button" data-code="for hit in range(shots):&#10;        attack()" type="button">حلقة الهجوم</button>
+      <button class="tool-button" data-code='final_strike(boss_state, power, shots)' type="button">استدعاء الخطة</button>
+      <button class="tool-button" data-code="print()" type="button">print()</button>
+    </template>
+
+    <!-- شاشة الخسارة بعد استهلاك الفرص الثلاث -->
+    <section id="final-boss-defeat-scene" hidden>
+      <h2>سقط بايت في المواجهة...</h2>
+      <p id="defeat-round-name">توقفت عند الجولة: —</p>
+      <p id="defeat-reason">سبب الخسارة سيظهر هنا.</p>
+      <div class="python-solution-box">
+        <p>حل الجولة التي أوقفتك:</p>
+        <pre class="python-solution" dir="ltr"><code id="defeat-round-solution"></code></pre>
+      </div>
+      <div class="scene-actions">
+        <button id="retry-final-boss-button" type="button">أعد القتال من البداية</button>
+        <a href="../levels.html">العودة إلى المراحل</a>
+      </div>
+    </section>
+
+    <!-- شاشة الفوز وملخص المهارات -->
+    <section id="final-boss-victory-scene" hidden>
+      <h2>تحرر قلب الطاقة!</h2>
+      <p>بايت: دمجت ما تعلمته وأنقذت عالمي. لم تعد الشفرة الخبيثة تسيطر على قلبي.</p>
+      <div class="victory-skills">
+        <h3>المهارات التي استخدمتها</h3>
+        <ul>
+          <li>المتغيرات وأنواع البيانات والحساب</li>
+          <li>الإدخال والتحويل باستخدام <code dir="ltr">int()</code></li>
+          <li>الشروط <code dir="ltr">if / elif / else</code></li>
+          <li>الحلقتان <code dir="ltr">for</code> و<code dir="ltr">while</code></li>
+          <li>الدوال والمعاملات باستخدام <code dir="ltr">def</code></li>
+        </ul>
+      </div>
+      <div class="scene-actions">
+        <button id="replay-final-boss-button" type="button">أعد المواجهة كتحدٍ</button>
+        <a href="../levels.html">العودة إلى المراحل</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+  <script src="../scripts/python-editor.js"></script>
+  <script src="../scripts/python-runtime.js"></script>
+  <script src="../scripts/level10.js"></script>
+</body>
+</html>

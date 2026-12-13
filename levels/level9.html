@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة التاسعة: خطة تثبيت القطاعات</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="../style/code-editor.css">
+  <link rel="stylesheet" href="../style/level9.css">
+</head>
+<body>
+  <!-- أكواد العالم الذي عاد للحياة -->
+  <div id="world-code-background" aria-hidden="true">
+    <span>def stabilize_sector(sector, instability):</span>
+    <span>while instability &gt; 0:</span>
+    <span>stabilize()</span>
+    <span>instability -= 1</span>
+    <span>north = "stable"</span>
+    <span>east = "stable"</span>
+    <span>south = "stable"</span>
+    <span>rebuild()</span>
+  </div>
+
+  <main class="game">
+    <!-- مقدمة المرحلة: القطاعات الثلاثة مضطربة -->
+    <section id="sectors-intro-scene">
+      <h1>المرحلة التاسعة: خطة تثبيت القطاعات</h1>
+      <p>بايت: استقر النبض، لكن ثلاثة قطاعات ما زالت مضطربة. أكتب خطوات التثبيت مرة بعد مرة، وهذا يجعل الكود طويلًا. هل يمكن أن نعرّف خطة واحدة ونستخدمها لكل قطاع؟</p>
+
+      <div class="sector-grid" aria-label="حالة قطاعات العالم">
+        <article id="intro-sector-north" class="sector-card sector-unstable" data-sector="north">
+          <h2>north</h2><p>الاضطراب: <strong>2</strong></p><span>غير مستقر</span>
+        </article>
+        <article id="intro-sector-east" class="sector-card sector-unstable" data-sector="east">
+          <h2>east</h2><p>الاضطراب: <strong>3</strong></p><span>غير مستقر</span>
+        </article>
+        <article id="intro-sector-south" class="sector-card sector-unstable" data-sector="south">
+          <h2>south</h2><p>الاضطراب: <strong>1</strong></p><span>غير مستقر</span>
+        </article>
+      </div>
+
+      <button id="start-level9-button" type="button">علّم بايت استخدام الدوال</button>
+    </section>
+
+    <!-- شرح تعريف الدالة واستدعائها -->
+    <section id="function-lesson-scene" hidden>
+      <h2>الدرس: احفظ الخطوات داخل دالة</h2>
+      <p><code dir="ltr">def</code> تبدأ تعريف دالة. نكتب أوامرها بإزاحة داخلية، ثم نستدعي اسمها مع أقواس كي تعمل.</p>
+      <pre dir="ltr"><code>def greet_byte():
+    print("Hello, Byte!")
+
+greet_byte()</code></pre>
+      <ol class="lesson-steps">
+        <li><code dir="ltr">def</code> تعرّف الدالة ولا تشغّلها وحدها.</li>
+        <li><code dir="ltr">greet_byte</code> هو اسم الدالة.</li>
+        <li>الأوامر المزاحة أربع مسافات هي جسم الدالة.</li>
+        <li><code dir="ltr">greet_byte()</code> هو استدعاء الدالة وتشغيل ما بداخلها.</li>
+      </ol>
+      <button id="continue-to-function-demo-button" type="button">جرّب التعريف والاستدعاء</button>
+    </section>
+
+    <!-- تجربة توضح أن التعريف وحده لا يشغل الدالة -->
+    <section id="function-demo-scene" hidden>
+      <h2>هل تعمل الدالة بمجرد تعريفها؟</h2>
+      <p>شغّل الكود أولًا كما هو. بعد ذلك أضف سطر الاستدعاء وشغّله مرة أخرى.</p>
+      <label for="function-demo-input">كود التجربة:</label>
+      <textarea id="function-demo-input" dir="ltr" rows="5" spellcheck="false">def greet_byte():
+    print("Hello, Byte!")</textarea>
+      <div class="editor-actions">
+        <button id="run-function-demo-button" type="button">شغّل التجربة</button>
+        <button id="insert-function-call-button" type="button">أضف الاستدعاء greet_byte()</button>
+      </div>
+      <p id="function-demo-hint" aria-live="polite"></p>
+      <pre id="function-demo-output" dir="ltr" aria-live="polite"></pre>
+      <button id="continue-to-parameters-button" type="button" hidden>فهمت الفرق</button>
+    </section>
+
+    <!-- شرح المعاملات والقيم التي نمررها عند الاستدعاء -->
+    <section id="parameters-lesson-scene" hidden>
+      <h2>اجعل الدالة تعمل مع قطاعات مختلفة</h2>
+      <p>المعاملات أسماء نضعها بين أقواس التعريف. عند الاستدعاء نمرر لها قيمًا مختلفة، فتستخدم الدالة الخطة نفسها مع كل قطاع.</p>
+      <pre dir="ltr"><code>def stabilize_sector(sector, instability):
+    print("Stabilizing", sector)
+    while instability &gt; 0:
+        stabilize()
+        instability -= 1
+
+stabilize_sector("north", 2)
+stabilize_sector("east", 3)</code></pre>
+      <p><code dir="ltr">sector</code> و<code dir="ltr">instability</code> معاملان، أما <code dir="ltr">"north"</code> و<code dir="ltr">2</code> فقيم نمررها للدالة عند استدعائها.</p>
+      <p class="indent-note">داخل الدالة أربع مسافات، وداخل <code dir="ltr">while</code> ثماني مسافات؛ فالحلقة موجودة داخل الدالة.</p>
+      <button id="continue-to-sector-challenge-button" type="button">ثبّت القطاعات الثلاثة</button>
+    </section>
+
+    <!-- التحدي: تعريف الدالة ثم استدعاؤها لكل قطاع -->
+    <section id="sector-challenge-scene" hidden>
+      <h2>التحدي: استخدم خطة واحدة للقطاعات</h2>
+      <p>عرّف <code dir="ltr">stabilize_sector(sector, instability)</code> مرة واحدة. اجعلها تقلل الاضطراب بحلقة <code dir="ltr">while</code>، ثم استدعها للقطاعات الثلاثة.</p>
+
+      <div id="sector-grid" class="sector-grid" aria-label="حالة القطاعات أثناء التثبيت">
+        <article id="sector-north-card" class="sector-card sector-unstable" data-sector="north">
+          <h3>north</h3><p>الاضطراب: <strong id="north-instability">2</strong></p><span id="north-status">بانتظار التثبيت</span>
+        </article>
+        <article id="sector-east-card" class="sector-card sector-unstable" data-sector="east">
+          <h3>east</h3><p>الاضطراب: <strong id="east-instability">3</strong></p><span id="east-status">بانتظار التثبيت</span>
+        </article>
+        <article id="sector-south-card" class="sector-card sector-unstable" data-sector="south">
+          <h3>south</h3><p>الاضطراب: <strong id="south-instability">1</strong></p><span id="south-status">بانتظار التثبيت</span>
+        </article>
+      </div>
+
+      <aside class="toolbox" aria-label="قوالب الدوال والحلقات">
+        <h3>قوالب تساعدك في الكتابة</h3>
+        <button class="tool-button" data-code="def stabilize_sector(sector, instability):&#10;    " type="button">تعريف الدالة</button>
+        <button class="tool-button" data-code="    while instability &gt; 0:&#10;        " type="button">while بإزاحة 4 مسافات</button>
+        <button class="tool-button" data-code="        stabilize()&#10;        instability -= 1" type="button">جسم الحلقة بإزاحة 8 مسافات</button>
+        <button class="tool-button" data-code='stabilize_sector("north", 2)' type="button">استدعاء north</button>
+        <button class="tool-button" data-code='stabilize_sector("east", 3)' type="button">استدعاء east</button>
+        <button class="tool-button" data-code='stabilize_sector("south", 1)' type="button">استدعاء south</button>
+      </aside>
+
+      <label for="level9-code-input">اكتب تعريف الدالة واستدعاءاتها:</label>
+      <textarea id="level9-code-input" dir="ltr" rows="12" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button id="insert-level9-example-button" type="button">إدراج مثال بايت</button>
+        <button id="reset-level9-code-button" type="button">مسح الكود</button>
+        <button id="run-level9-code-button" type="button">شغّل الكود</button>
+      </div>
+      <p id="level9-attempt-count" aria-live="polite">المحاولات: 0 من 3</p>
+      <p id="level9-feedback" aria-live="polite"></p>
+      <pre id="level9-output" dir="ltr" aria-live="polite"></pre>
+      <div id="level9-solution-box" hidden>
+        <p>خطة التثبيت المقترحة:</p>
+        <pre class="python-solution" dir="ltr"><code id="level9-solution-code"></code></pre>
+        <button id="use-level9-solution-button" type="button" hidden>ضع الحل في المحرر</button>
+      </div>
+    </section>
+
+    <!-- نهاية المرحلة: إشارة إلى الزعيم -->
+    <section id="level9-complete-scene" hidden>
+      <h2>استقرت القطاعات الثلاثة!</h2>
+      <p>بايت: عرّفنا خطة واحدة، ثم استخدمناها في الشمال والشرق والجنوب. انظر إلى الرادار... هناك إشارة تتحرك قرب قلب الطاقة.</p>
+      <p id="boss-signal-alert" class="boss-signal-alert" dir="ltr">SIGNAL DETECTED: Core Malware Fragment</p>
+      <p>بايت: إنها آخر بقايا الشفرة الخبيثة. في المواجهة القادمة سنحتاج إلى كل ما تعلمناه.</p>
+      <a href="./level10.html">استعد للمرحلة العاشرة</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+  <script src="../scripts/python-editor.js"></script>
+  <script src="../scripts/python-runtime.js"></script>
+  <script src="../scripts/level9.js"></script>
+</body>
+</html>

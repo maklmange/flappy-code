@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة السادسة: قلب الطاقة</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="../style/code-editor.css">
+  <link rel="stylesheet" href="../style/level6.css">
+</head>
+<body>
+  <!-- حركة الأكواد نفسها التي ظهرت عند الانتصار على زعيم المرحلة الخامسة -->
+  <div id="world-code-background" aria-hidden="true">
+    <span>world = "alive"</span>
+    <span>print("Byte is safe")</span>
+    <span>if boss_state == "exposed":</span>
+    <span>attack()</span>
+    <span>elif boss_state == "charging":</span>
+    <span>defend()</span>
+    <span>else:</span>
+    <span>recharge()</span>
+    <span>energy = 5</span>
+    <span>world = "changing"</span>
+    <span>print(world)</span>
+    <span>rebuild()</span>
+  </div>
+
+  <main class="game">
+    <div id="energy-core" class="energy-core" role="img" aria-label="قلب الطاقة">
+      <span id="energy-value">0</span>
+    </div>
+
+    <section id="generator-intro-scene">
+      <h1>المرحلة السادسة: قلب الطاقة</h1>
+      <p>بايت: انتصرنا على البرنامج الخبيث، لكن المولّد لا يعمل. ساعدني على حساب الطاقة اللازمة لإعادة الحياة إلى العالم.</p>
+      <button id="start-energy-lesson-button" type="button">لنصلح المولّد</button>
+    </section>
+
+    <section id="data-types-lesson-scene" hidden>
+      <h2>الأعداد وأنواع البيانات</h2>
+      <p>العدد الصحيح مثل <code dir="ltr">4</code> يسمى <strong>int</strong>، والعدد العشري مثل <code dir="ltr">1.5</code> يسمى <strong>float</strong>.</p>
+      <p>النص يكون بين علامتي اقتباس، مثل <code dir="ltr">"Byte"</code>، ويمكن استخدامه مع <code dir="ltr">print()</code>.</p>
+      <pre dir="ltr"><code>cells = 4       # int
+boost = 1.5     # float
+name = "Byte"   # str</code></pre>
+      <button id="continue-to-arithmetic-button" type="button">تعلّم الحساب</button>
+    </section>
+
+    <section id="arithmetic-lesson-scene" hidden>
+      <h2>عمليات الحساب في بايثون</h2>
+      <p>بايت: أحتاج إلى هذه العمليات لحساب شحنات المولّد. جرّب الأزرار أو شغّل الأمثلة في الخطوة التالية.</p>
+      <div class="operator-list" aria-label="رموز العمليات الحسابية">
+        <code dir="ltr">+</code><code dir="ltr">-</code><code dir="ltr">*</code>
+        <code dir="ltr">/</code><code dir="ltr">//</code><code dir="ltr">%</code>
+        <code dir="ltr">**</code><code dir="ltr">()</code>
+      </div>
+      <div class="toolbox">
+        <h3>ماذا تفعل الرموز؟</h3>
+        <p><code dir="ltr">+</code> جمع، <code dir="ltr">-</code> طرح، <code dir="ltr">*</code> ضرب، <code dir="ltr">/</code> قسمة عادية.</p>
+        <p><code dir="ltr">//</code> قسمة صحيحة، <code dir="ltr">%</code> باقي القسمة، <code dir="ltr">**</code> أس.</p>
+        <p><code dir="ltr">()</code> تحدد ترتيب الحساب. مثلًا: <code dir="ltr">(2 + 3) * 2</code> نتيجتها 10.</p>
+        <p><code dir="ltr">+=</code> اختصار للتحديث: <code dir="ltr">power += 2</code> مثل <code dir="ltr">power = power + 2</code>.</p>
+      </div>
+      <button id="show-arithmetic-example-button" type="button">شاهد أمثلة الحساب</button>
+    </section>
+
+    <section id="energy-example-scene" hidden>
+      <h2>أمثلة حسابية مع بايت</h2>
+      <p>شغّل الأمثلة ولاحظ الفرق بين القسمة العادية والقسمة الصحيحة وباقي القسمة والأس.</p>
+      <pre dir="ltr"><code>print(7 / 2)       # 3.5
+print(7 // 2)      # 3
+print(7 % 2)       # 1
+print(2 ** 3)      # 8
+print((2 + 3) * 2) # 10
+
+power = 4
+power += 2
+print(power)       # 6</code></pre>
+      <label for="energy-example-input">جرّب الكود:</label>
+      <textarea id="energy-example-input" dir="ltr" rows="8" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button class="tool-button" id="insert-energy-example-button" type="button">إدراج أمثلة بايت</button>
+        <button id="run-energy-example-button" type="button">شغّل الأمثلة</button>
+      </div>
+      <pre id="energy-example-output" dir="ltr" aria-live="polite"></pre>
+      <button id="continue-to-energy-challenge-button" type="button" hidden>طبّق الحساب مع if</button>
+    </section>
+
+    <section id="energy-challenge-scene" hidden>
+      <h2>أعد تشغيل المولّد</h2>
+      <p>احسب الطاقة باستخدام الأس والقسمة الصحيحة وباقي القسمة، ثم استخدم <code dir="ltr">if</code> لتحديد ما سيطبعه المولّد.</p>
+      <pre dir="ltr"><code>cells = 2
+energy = cells ** 3
+per_cell = energy // 3
+leftover = energy % 3
+
+if per_cell >= 2:
+    print(leftover)
+else:
+    print(0)</code></pre>
+
+      <aside class="toolbox" aria-label="أدواتك">
+        <h3>أدواتك</h3>
+        <button class="tool-button" data-code="cells = 2" type="button">متغير وعدد صحيح</button>
+        <button class="tool-button" data-code=" ** " type="button">الأس **</button>
+        <button class="tool-button" data-code=" // " type="button">القسمة الصحيحة //</button>
+        <button class="tool-button" data-code=" % " type="button">باقي القسمة %</button>
+        <button class="tool-button" data-code="if per_cell >= 2:\n    " type="button">قالب if</button>
+        <button class="tool-button" data-code="print()" type="button">print()</button>
+      </aside>
+
+      <label for="level6-code-input">اكتب الكود أو استخدم الأدوات:</label>
+      <textarea id="level6-code-input" dir="ltr" rows="8" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button id="insert-byte-example-button" type="button">إدراج مثال بايت</button>
+        <button id="reset-level6-code-button" type="button">مسح الكود</button>
+        <button id="run-level6-code-button" type="button">شغّل الكود</button>
+      </div>
+      <p id="level6-attempt-count" aria-live="polite">المحاولات: 0 من 3</p>
+      <p id="level6-feedback" aria-live="polite"></p>
+      <pre id="level6-output" dir="ltr" aria-live="polite"></pre>
+      <div id="level6-solution-box" hidden>
+        <p>هذا مثال للحل:</p>
+        <pre class="python-solution" dir="ltr"><code id="level6-solution-code"></code></pre>
+        <button id="use-level6-solution-button" type="button" hidden>ضع الحل في المحرر</button>
+      </div>
+    </section>
+
+    <section id="level6-complete-scene" hidden>
+      <h2>عاد قلب الطاقة للعمل!</h2>
+      <p>بايت: حسبنا الطاقة ووزعناها على الخلايا. المولّد يعمل من جديد، لكن تشغيل خلايا كثيرة سيحتاج طريقة أذكى في الخطوة التالية.</p>
+      <a href="./level7.html">تابع إلى المرحلة السابعة</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+  <script src="../scripts/python-editor.js"></script>
+  <script src="../scripts/python-runtime.js"></script>
+  <script src="../scripts/level6.js"></script>
+</body>
+</html>

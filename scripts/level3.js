@@ -1,48 +1,36 @@
 const scenes = document.querySelectorAll(".game > section");
-
-function showScene(sceneId) {
-  scenes.forEach(function (scene) {
-    scene.hidden = scene.id !== sceneId;
-  });
-}
-
-// رسم مطر الماتركس عند فتح المرحلة
 const canvas = document.querySelector("#matrix-canvas");
 const context = canvas.getContext("2d");
 const fontSize = 16;
 let columns = 0;
 let drops = [];
+let attempts = 0;
+
+const codeEditor = window.createPythonEditor(document.querySelector("#level3-code-input"));
+window.attachPythonTools(codeEditor, "#gate-challenge-scene .tool-button");
+
+function showScene(sceneId) {
+  scenes.forEach(function (scene) { scene.hidden = scene.id !== sceneId; });
+  window.refreshPythonEditors(document.querySelector("#" + sceneId));
+}
 
 function resizeMatrix() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   columns = Math.floor(canvas.width / fontSize);
-
-  drops = Array.from({ length: columns }, function () {
-    return Math.random() * -20;
-  });
+  drops = Array.from({ length: columns }, function () { return Math.random() * -20; });
 }
 
 function drawMatrix() {
   context.fillStyle = "rgba(5, 7, 10, 0.14)";
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.font = fontSize + 'px "Fira Code", Consolas, monospace';
-
   for (let i = 0; i < drops.length; i++) {
-    const character = Math.random() > 0.5 ? "1" : "0";
-    const x = i * fontSize;
-    const y = drops[i] * fontSize;
-
     context.fillStyle = i % 7 === 0 ? "#79c0ff" : "#2ea043";
-    context.fillText(character, x, y);
-
-    if (y > canvas.height && Math.random() > 0.975) {
-      drops[i] = 0;
-    }
-
+    context.fillText(Math.random() > 0.5 ? "1" : "0", i * fontSize, drops[i] * fontSize);
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
     drops[i] += 0.7;
   }
-
   requestAnimationFrame(drawMatrix);
 }
 
@@ -50,115 +38,75 @@ resizeMatrix();
 window.addEventListener("resize", resizeMatrix);
 drawMatrix();
 
-// الانتقال من البوابة إلى درس if
-document
-  .querySelector("#learn-if-button")
-  .addEventListener("click", function () {
-    showScene("if-lesson-scene");
-  });
+document.querySelector("#learn-if-button").addEventListener("click", function () {
+  showScene("if-lesson-scene");
+});
 
-// فتح قائمة الأدوات بعد الدرس، ثم إظهار التحدي
-document
-  .querySelector("#unlock-if-button")
-  .addEventListener("click", function () {
-    const progress = JSON.parse(
-      localStorage.getItem("flappyCodeProgress") || "{}"
-    );
+document.querySelector("#unlock-if-button").addEventListener("click", function () {
+  window.saveUnlockedTools(["if"]);
+  showScene("gate-challenge-scene");
+  codeEditor.focus();
+});
 
-    const tools = new Set(progress.unlockedTools || ["print", "variable"]);
-    tools.add("if");
-    progress.unlockedTools = Array.from(tools);
-
-    localStorage.setItem("flappyCodeProgress", JSON.stringify(progress));
-    showScene("gate-challenge-scene");
-
-    const codeInput = document.querySelector("#level3-code-input");
-    codeInput.focus();
-    codeInput.setSelectionRange(codeInput.value.length, codeInput.value.length);
-  });
-
-// إدراج أدوات القائمة عند موضع المؤشر
-const codeInput = document.querySelector("#level3-code-input");
-
-document
-  .querySelectorAll("#gate-challenge-scene .tool-button")
-  .forEach(function (button) {
-    button.addEventListener("click", function () {
-      const start = codeInput.selectionStart;
-      const end = codeInput.selectionEnd;
-      let snippet = "";
-
-      if (button.dataset.tool === "print") {
-        snippet = "print()";
-      } else if (button.dataset.tool === "variable") {
-        snippet = "name = value";
-      } else if (button.dataset.tool === "if") {
-        snippet = "\nif power >= 3:\n    ";
-      } else if (button.dataset.tool === "open-gate") {
-        snippet = "open_gate()";
-      }
-
-      codeInput.setRangeText(snippet, start, end, "end");
-
-      if (button.dataset.tool === "print") {
-        const cursorPosition = start + "print(".length;
-        codeInput.setSelectionRange(cursorPosition, cursorPosition);
-      }
-
-      codeInput.focus();
+const feedback = document.querySelector("#level3-feedback");
+const solutionBox = document.querySelector("#level3-solution-box");
+const answer = "if power >= 3:\n    open_gate()";
+document.querySelector("#run-level3-code-button").addEventListener("click", async function () {
+  const button = document.querySelector("#run-level3-code-button");
+  button.disabled = true;
+  feedback.textContent = "يجري تشغيل الكود على طاقتين مختلفتين...";
+  const highPower = await window.pythonGame.run(codeEditor.getValue(), { power: 3 });
+  if (highPower.error) {
+    button.disabled = false;
+    attempts += 1;
+    const errorText = window.showPythonError(codeEditor, highPower.error);
+    window.showPythonMistake({
+      editor: codeEditor, answer: answer, attempts: attempts, feedback: feedback,
+      solutionBox: solutionBox, solutionCode: solutionBox.querySelector("code"),
+      useSolutionButton: solutionBox.querySelector("button"), message: errorText
     });
-  });
+    return;
+  }
 
-// تشغيل التحدي والتحقق من الشرط
-document
-  .querySelector("#run-level3-code-button")
-  .addEventListener("click", function () {
-    const lines = codeInput.value
-      .replace(/\r\n/g, "\n")
-      .split("\n")
-      .filter(function (line) {
-        return line.trim() !== "";
-      });
+  const lowPower = await window.pythonGame.run(codeEditor.getValue(), { power: 2 });
+  button.disabled = false;
+  if (lowPower.error) {
+    attempts += 1;
+    const errorText = window.showPythonError(codeEditor, lowPower.error);
+    window.showPythonMistake({
+      editor: codeEditor, answer: answer, attempts: attempts, feedback: feedback,
+      solutionBox: solutionBox, solutionCode: solutionBox.querySelector("code"),
+      useSolutionButton: solutionBox.querySelector("button"), message: errorText
+    });
+    return;
+  }
 
-    const correctCode =
-      lines.length === 3 &&
-      lines[0].trim() === "power = 3" &&
-      lines[1].trim() === "if power >= 3:" &&
-      /^\s+open_gate\(\)$/.test(lines[2]);
+  const openedAtHighPower = highPower.result.actions.includes("open_gate");
+  const stayedClosedAtLowPower = !lowPower.result.actions.includes("open_gate");
+  if (!openedAtHighPower || !stayedClosedAtLowPower) {
+    attempts += 1;
+    window.showPythonMistake({
+      editor: codeEditor, answer: answer, attempts: attempts, feedback: feedback,
+      solutionBox: solutionBox, solutionCode: solutionBox.querySelector("code"),
+      useSolutionButton: solutionBox.querySelector("button"),
+      message: "يجب أن تُفتح البوابة عند power = 3 وأن تبقى مغلقة عند power = 2."
+    });
+    return;
+  }
 
-    const feedback = document.querySelector("#level3-feedback");
+  window.clearPythonError(codeEditor);
+  attempts = 0;
+  const gate = document.querySelector("#gate");
+  const gateStatus = document.querySelector("#gate-status");
+  const livingBackground = document.querySelector("#living-code-background");
+  gateStatus.textContent = "[ OPEN ]";
+  gate.classList.add("gate--open");
+  canvas.classList.add("fade-out");
+  livingBackground.hidden = false;
+  window.saveLevelCompletion(3, ["if"]);
 
-    if (!correctCode) {
-      feedback.textContent =
-        "راجع شرط الطاقة، وتأكد أن open_gate() داخل if بمسافة بادئة.";
-      return;
-    }
-
-    const gate = document.querySelector("#gate");
-    const gateStatus = document.querySelector("#gate-status");
-    const livingBackground = document.querySelector(
-      "#living-code-background"
-    );
-
-    gateStatus.textContent = "[ OPEN ]";
-    gate.classList.add("gate--open");
-    canvas.classList.add("fade-out");
-
-    livingBackground.hidden = false;
-
-    const progress = JSON.parse(
-      localStorage.getItem("flappyCodeProgress") || "{}"
-    );
-
-    progress.level3Complete = true;
-    progress.unlockedLevel = Math.max(progress.unlockedLevel || 1, 4);
-    progress.unlockedTools = Array.from(
-      new Set([...(progress.unlockedTools || ["print", "variable"]), "if"])
-    );
-
-    localStorage.setItem("flappyCodeProgress", JSON.stringify(progress));
-
-    setTimeout(function () {
-      showScene("world-reveal-scene");
-    }, 1200);
-  });
+  setTimeout(function () {
+    gate.hidden = true;
+    showScene("world-reveal-scene");
+  }, 1200);
+});

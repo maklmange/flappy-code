@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المرحلة الخامسة: البرنامج الخبيث</title>
-  <link rel="stylesheet" href="style/level5.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+<link rel="stylesheet" href="../style/level5.css">
+<link rel="stylesheet" href="../style/code-editor.css">
 </head>
 <body>
   <div id="world-code-background" aria-hidden="true">
@@ -73,10 +75,10 @@
       <aside class="toolbox">
         <h3>أدواتك البرمجية</h3>
         <button class="tool-button" data-tool="print" type="button">print()</button>
-        <button class="tool-button" data-tool="variable" type="button">متغير</button>
-        <button class="tool-button" data-tool="if" type="button">if</button>
-        <button class="tool-button" data-tool="elif" type="button">elif</button>
-        <button class="tool-button" data-tool="else" type="button">else</button>
+        <button id="boss-variable-tool" class="tool-button" data-tool="variable" type="button">متغير</button>
+        <button id="boss-if-tool" class="tool-button" data-tool="if" type="button">if</button>
+        <button id="boss-elif-tool" class="tool-button" data-tool="elif" type="button">elif</button>
+        <button id="boss-else-tool" class="tool-button" data-tool="else" type="button">else</button>
 
         <h3>أفعال القتال</h3>
         <button class="tool-button" data-tool="attack" type="button">attack()</button>
@@ -92,26 +94,34 @@
 
       <button id="run-boss-code-button" type="button">شغّل الكود</button>
       <p id="boss-feedback" aria-live="polite"></p>
-      <pre id="solution-box" dir="ltr" hidden><code></code></pre>
+      <div id="solution-box" class="python-solution-box" hidden><p>الحل المقترح:</p><pre class="python-solution"><code></code></pre><button id="use-boss-solution" class="python-solution-use" type="button" hidden>ضع الحل في المحرر</button></div>
     </section>
 
     <section id="boss-defeat-scene" hidden>
       <h2>التهم البرنامج الخبيث بايت!</h2>
-      <p>بايت: أخطأنا ثلاث مرات في هذه الجولة ولم نتمكن من صد الهجوم في الوقت المناسب.</p>
+      <p id="defeat-message">بايت: أخفقنا في إيقاف البرنامج الخبيث.</p>
+      <p id="defeat-round"></p>
+      <div class="python-solution-box"><p>حل الجولة التي خسرناها:</p><pre class="python-solution"><code id="defeat-solution-code"></code></pre></div>
       <div class="scene-actions">
         <button id="retry-level5-button" type="button">إعادة المستوى</button>
-        <a href="levels.html">العودة إلى المراحل</a>
+        <a href="../levels.html">العودة إلى المراحل</a>
       </div>
     </section>
 
     <section id="boss-victory-scene" hidden>
       <h2>انتصرت!</h2>
       <p>بايت: لقد هزمت البرنامج الخبيث! انظر، العالم يمتلئ بالكود من جديد.</p>
-      <a href="levels.html">العودة إلى المراحل</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
     </section>
 
   </main>
 
-  <script src="scripts/level5.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+<script src="../scripts/python-editor.js"></script>
+<script src="../scripts/python-runtime.js"></script>
+<script src="../scripts/level5.js"></script>
 </body>
 </html>
+
+

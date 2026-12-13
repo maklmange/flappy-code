@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة الثامنة: نبض غير مستقر</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="../style/code-editor.css">
+  <link rel="stylesheet" href="../style/level8.css">
+</head>
+<body>
+  <!-- أكواد العالم تواصل الظهور في الخلفية -->
+  <div id="world-code-background" aria-hidden="true">
+    <span>power = "unstable"</span>
+    <span>while instability &gt; 0:</span>
+    <span>stabilize()</span>
+    <span>instability -= 1</span>
+    <span>print("Power stable")</span>
+    <span>world = "recovering"</span>
+    <span>if power == 0:</span>
+    <span>rebuild()</span>
+  </div>
+
+  <main class="game">
+    <!-- مقدمة المرحلة -->
+    <section id="instability-intro-scene">
+      <h1>المرحلة الثامنة: نبض غير مستقر</h1>
+      <p>بعد أن أضاءت شبكة الخلايا، بدأ مؤشر الطاقة يتذبذب. يقول بايت: «لا أعرف كم مرة سأحتاج إلى تعديل الطاقة. أريد أن أكرر التثبيت ما دام الاضطراب موجودًا».</p>
+      <div class="instability-display instability-danger" aria-label="مؤشر اضطراب الطاقة">
+        <span>مستوى الاضطراب</span>
+        <strong id="intro-instability-value">3</strong>
+      </div>
+      <button id="start-level8-button" type="button">ساعد بايت على تثبيت النبض</button>
+    </section>
+
+    <!-- شرح while -->
+    <section id="while-lesson-scene" hidden>
+      <h2>الدرس: كرر ما دام الشرط صحيحًا</h2>
+      <p><code dir="ltr">while</code> تكرر الأوامر ما دام شرطها صحيحًا. تختلف عن <code dir="ltr">for</code> التي استخدمناها لعدد تكرارات معروف.</p>
+      <pre dir="ltr"><code>instability = 3
+
+while instability &gt; 0:
+    stabilize()
+    instability -= 1
+
+print("Power stable")</code></pre>
+      <ol class="lesson-steps">
+        <li><code dir="ltr">while instability &gt; 0:</code> تعني: استمر ما دام الاضطراب أكبر من صفر.</li>
+        <li><code dir="ltr">stabilize()</code> تحاول تهدئة النبض في كل دورة.</li>
+        <li><code dir="ltr">instability -= 1</code> تخفض الاضطراب خطوةً في كل مرة.</li>
+        <li>عندما يصل الاضطراب إلى صفر، يصبح الشرط خطأ وتتوقف الحلقة.</li>
+      </ol>
+      <p class="safety-note">تنبيه: يجب أن يتغير شيء داخل الحلقة حتى تتوقف. إذا بقي الشرط صحيحًا دائمًا فقد تصبح الحلقة لا نهائية.</p>
+      <button id="continue-to-while-example-button" type="button">شاهد المؤشر أثناء التثبيت</button>
+    </section>
+
+    <!-- مثال تدريبي -->
+    <section id="while-example-scene" hidden>
+      <h2>مثال بايت: من 3 إلى 0</h2>
+      <p>شغّل المثال ولاحظ كيف يتغير المؤشر في كل مرة تنفذ فيها الحلقة.</p>
+      <div class="instability-display instability-danger" aria-label="مؤشر اضطراب الطاقة">
+        <span>مستوى الاضطراب</span>
+        <strong id="example-instability-value">3</strong>
+      </div>
+      <label for="while-example-input">كود المثال:</label>
+      <textarea id="while-example-input" dir="ltr" rows="7" spellcheck="false">instability = 3
+while instability &gt; 0:
+    stabilize()
+    print(instability)
+    instability -= 1
+print("Power stable")</textarea>
+      <button id="run-while-example-button" type="button">شغّل المثال</button>
+      <pre id="while-example-output" dir="ltr" aria-live="polite"></pre>
+      <p id="while-example-feedback" aria-live="polite"></p>
+      <button id="continue-to-stability-challenge-button" type="button" hidden>جرّب بنفسك</button>
+    </section>
+
+    <!-- تحدي اللاعب -->
+    <section id="stability-challenge-scene" hidden>
+      <h2>التحدي: أوقف التذبذب</h2>
+      <p>أدخل مستوى الاضطراب. اكتب برنامجًا يستخدم <code dir="ltr">while</code> لتكرار <code dir="ltr">stabilize()</code> وإنقاص <code dir="ltr">instability</code> حتى يصل إلى صفر.</p>
+
+      <div class="instability-panel">
+        <label for="instability-input">اختر مستوى الاضطراب من 1 إلى 5:</label>
+        <input id="instability-input" type="number" min="1" max="5" step="1" value="3" inputmode="numeric">
+        <div class="quick-values" aria-label="اختيار سريع لمستوى الاضطراب">
+          <button class="instability-preset" data-value="2" type="button">2</button>
+          <button class="instability-preset" data-value="4" type="button">4</button>
+          <button class="instability-preset" data-value="5" type="button">5</button>
+        </div>
+        <p id="instability-input-status" aria-live="polite">اختَر قيمة لاختبار الحلقة.</p>
+      </div>
+
+      <div id="instability-meter" class="instability-display instability-danger" role="progressbar" aria-label="مستوى اضطراب الطاقة" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3">
+        <span>مستوى الاضطراب</span>
+        <strong id="instability-value">3</strong>
+      </div>
+      <p id="stability-status" aria-live="polite">الطاقة غير مستقرة.</p>
+
+      <div class="toolbox" aria-label="أدواتك المفتوحة">
+        <h3>قوالب تساعدك</h3>
+        <button class="tool-button" data-code="while instability &gt; 0:&#10;    " type="button">قالب while مع إزاحة</button>
+        <button class="tool-button" data-code="    stabilize()" type="button">stabilize() داخل الحلقة</button>
+        <button class="tool-button" data-code="    instability -= 1" type="button">إنقاص الاضطراب داخل الحلقة</button>
+        <button class="tool-button" data-code="print(&quot;Power stable&quot;)" type="button">اطبع رسالة الاستقرار</button>
+      </div>
+
+      <p id="infinite-loop-warning" class="infinite-loop-warning" aria-live="polite" hidden>تنبيه بايت: تأكد أن قيمة instability تتغير داخل الحلقة، وإلا قد لا تتوقف.</p>
+      <label for="level8-code-input">اكتب الكود هنا:</label>
+      <textarea id="level8-code-input" dir="ltr" rows="8" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button id="insert-level8-example-button" type="button">إدراج مثال بايت</button>
+        <button id="reset-level8-code-button" type="button">مسح الكود</button>
+        <button id="run-level8-code-button" type="button">شغّل الكود</button>
+      </div>
+      <p id="level8-attempt-count" aria-live="polite">المحاولات: 0 من 3</p>
+      <p id="level8-feedback" aria-live="polite"></p>
+      <pre id="level8-output" dir="ltr" aria-live="polite"></pre>
+      <div id="level8-solution-box" hidden>
+        <p>حل مقترح:</p>
+        <pre class="python-solution" dir="ltr"><code id="level8-solution-code"></code></pre>
+        <button id="use-level8-solution-button" type="button" hidden>ضع الحل في المحرر</button>
+      </div>
+    </section>
+
+    <!-- الاستقرار والتمهيد للدوال -->
+    <section id="level8-complete-scene" hidden>
+      <h2>استقر النبض!</h2>
+      <div class="instability-display instability-stable" aria-label="الطاقة مستقرة">
+        <span>مستوى الاضطراب</span>
+        <strong>0</strong>
+      </div>
+      <p>بايت: جعلت الحلقة تتوقف عندما وصل الاضطراب إلى صفر. سنحتاج إلى تثبيت قطاعات كثيرة في العالم، وفي المرحلة القادمة سنجمع خطوات التثبيت داخل دالة اسمها <code dir="ltr">stabilize_sector()</code>.</p>
+      <p id="power-stable-message" class="power-stable-message" dir="ltr">Power stable</p>
+      <a href="./level9.html">تابع إلى المرحلة التاسعة</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+  <script src="../scripts/python-editor.js"></script>
+  <script src="../scripts/python-runtime.js"></script>
+  <script src="../scripts/level8.js"></script>
+</body>
+</html>

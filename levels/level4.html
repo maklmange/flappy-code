@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المرحلة الرابعة: مفترق المسارات</title>
-  <link rel="stylesheet" href="style/level4.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+<link rel="stylesheet" href="../style/level4.css">
+<link rel="stylesheet" href="../style/code-editor.css">
 </head>
 <body>
   <!-- خلفية الأكواد المستمرة من المرحلة السابقة -->
@@ -72,10 +74,10 @@ else:
       <aside class="toolbox">
         <h3>أدواتك المفتوحة</h3>
         <button class="tool-button" data-tool="print" type="button">print()</button>
-        <button class="tool-button" data-tool="variable" type="button">متغير</button>
-        <button class="tool-button" data-tool="if" type="button">if</button>
-        <button class="tool-button" data-tool="elif" type="button">elif</button>
-        <button class="tool-button" data-tool="else" type="button">else</button>
+        <button class="tool-button" data-tool="variable" data-code="energy" type="button">energy</button>
+        <button class="tool-button" data-tool="if" data-code="if energy &gt;= 3:&#10;    " type="button">if energy &gt;= 3</button>
+        <button class="tool-button" data-tool="elif" data-code="&#10;elif energy &gt;= 1:&#10;    " type="button">elif energy &gt;= 1</button>
+        <button class="tool-button" data-tool="else" data-code="&#10;else:&#10;    " type="button">else:</button>
 
         <h3>أفعال اللعبة</h3>
         <button class="tool-button" data-tool="jump" type="button">jump()</button>
@@ -95,16 +97,23 @@ else:
 
       <button id="run-level4-code-button" type="button">شغّل الخطة</button>
       <p id="level4-feedback" aria-live="polite"></p>
+      <div id="level4-solution-box" class="python-solution-box" hidden><p>الحل المقترح:</p><pre class="python-solution"><code></code></pre><button id="use-level4-solution" class="python-solution-use" type="button" hidden>ضع الحل في المحرر</button></div>
     </section>
 
     <section id="level4-complete-scene" hidden>
       <h2>عبرت بايت الجسر!</h2>
       <p>بايت: الآن أستطيع التعامل مع أكثر من احتمال. الطريق إلى المواجهة الأخيرة أصبح مفتوحًا.</p>
-      <a href="levels.html">العودة إلى المراحل</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
     </section>
 
   </main>
 
-  <script src="scripts/level4.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+<script src="../scripts/python-editor.js"></script>
+<script src="../scripts/python-runtime.js"></script>
+<script src="../scripts/level4.js"></script>
 </body>
 </html>
+
+

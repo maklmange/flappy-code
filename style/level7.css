@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Level 7: Cell Network (شبكة الخلايا) - Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-deep: #070b14;
+  --bg-surface: #0e1627;
+  --bg-elevated: #142038;
+  --bg-code: #080d18;
+  --border-subtle: rgba(125, 211, 252, 0.16);
+  --border-accent: rgba(56, 189, 248, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #38bdf8;
+  --accent-cyan: #22d3ee;
+  --accent-gold: #facc15;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-danger: #f87171;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition-fast: 0.2s ease;
+}
+
+/* احترام خاصية hidden فوق أي display مخصص */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(34, 211, 238, 0.13), transparent 55%),
+    linear-gradient(180deg, rgba(7, 11, 20, 0.92) 0%, rgba(10, 16, 30, 0.97) 100%);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* أكواد العالم في الخلفية */
+#world-code-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.13;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: clamp(0.8rem, 1.25vw, 1rem);
+  color: var(--accent-cyan);
+  direction: ltr;
+}
+
+#world-code-background span {
+  position: absolute;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border: 1px dashed rgba(56, 189, 248, 0.22);
+  border-radius: var(--radius-sm);
+  animation: floatCode 14s ease-in-out infinite;
+}
+
+#world-code-background span:nth-child(1)  { top: 6%;  left: 5%;  animation-delay: 0s; }
+#world-code-background span:nth-child(2)  { top: 14%; right: 6%; color: var(--accent-emerald); animation-delay: -2s; }
+#world-code-background span:nth-child(3)  { top: 26%; left: 3%;  animation-delay: -4s; }
+#world-code-background span:nth-child(4)  { top: 34%; right: 4%; color: var(--accent-gold); animation-delay: -6s; }
+#world-code-background span:nth-child(5)  { top: 48%; left: 6%;  animation-delay: -8s; }
+#world-code-background span:nth-child(6)  { top: 56%; right: 7%; animation-delay: -10s; }
+#world-code-background span:nth-child(7)  { bottom: 32%; left: 4%; animation-delay: -1s; }
+#world-code-background span:nth-child(8)  { bottom: 26%; right: 5%; color: var(--accent-emerald); animation-delay: -3s; }
+#world-code-background span:nth-child(9)  { bottom: 18%; left: 8%; color: var(--accent-gold); animation-delay: -5s; }
+#world-code-background span:nth-child(10) { bottom: 13%; right: 9%; animation-delay: -7s; }
+#world-code-background span:nth-child(11) { bottom: 7%;  left: 12%; animation-delay: -9s; }
+#world-code-background span:nth-child(12) { bottom: 4%;  right: 4%; color: var(--accent-emerald); animation-delay: -11s; }
+
+@keyframes floatCode {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+/* الحاوية الرئيسية للمرحلة */
+.game {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100% - 2rem);
+  margin: 2rem auto 3.5rem;
+}
+
+.game > section {
+  background: linear-gradient(160deg, var(--bg-surface) 0%, rgba(14, 22, 39, 0.93) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.4rem);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  animation: sceneFadeIn 0.35s ease;
+}
+
+@keyframes sceneFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  text-align: center;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+  margin-bottom: 1.15rem;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  border-inline-start: 4px solid var(--accent-gold);
+  padding-inline-start: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  color: var(--accent-blue);
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  font-size: 1.02rem;
+}
+
+code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--accent-gold);
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+
+pre {
+  margin: 0.85rem 0 1.1rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+label {
+  display: block;
+  margin: 0.85rem 0 0.45rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+textarea,
+input[type="number"] {
+  background-color: var(--bg-code);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.96rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+textarea:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+/* تخصيص محرر CodeMirror */
+.CodeMirror {
+  height: auto;
+  min-height: 165px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code) !important;
+  color: var(--text-primary) !important;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.96rem;
+  padding: 0.35rem 0;
+}
+
+.CodeMirror-gutters {
+  background: #060a12 !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.15) !important;
+}
+
+.CodeMirror-cursor {
+  border-left: 2px solid var(--accent-gold) !important;
+}
+
+/* شبكة الخلايا (المقدمة + التحدي) */
+.network-preview,
+.cell-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  direction: ltr;
+}
+
+.network-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 54px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 35% 30%, #162238, #090f1d 78%);
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.network-cell::after {
+  content: "";
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background-color: rgba(148, 163, 184, 0.22);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* حالة الخلية المشحونة / المضيئة (تدعم أكثر من اسم كلاس أو سمة data) */
+.network-cell.charged,
+.network-cell.active,
+.network-cell.lit,
+.network-cell[data-charged="true"] {
+  background: radial-gradient(circle at 35% 30%, rgba(52, 211, 153, 0.35), rgba(8, 36, 34, 0.95) 75%);
+  border-color: var(--accent-emerald);
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.45), inset 0 0 14px rgba(52, 211, 153, 0.25);
+  transform: translateY(-2px);
+}
+
+.network-cell.charged::after,
+.network-cell.active::after,
+.network-cell.lit::after,
+.network-cell[data-charged="true"]::after {
+  background-color: var(--accent-emerald);
+  box-shadow: 0 0 14px var(--accent-emerald);
+}
+
+/* حالة الشبكة وشريط التقدم */
+.network-status {
+  background-color: rgba(8, 13, 24, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0 1.25rem;
+}
+
+#charge-counter {
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 0.55rem;
+}
+
+.charge-progressbar {
+  width: 100%;
+  height: 14px;
+  background-color: #060a12;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  direction: ltr;
+}
+
+#charge-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
+  transition: width 0.35s ease;
+}
+
+/* لوحة إدخال عدد الخلايا */
+.input-panel {
+  background-color: rgba(20, 32, 56, 0.65);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+.input-panel label {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+
+#cell-count-input {
+  width: 120px;
+  padding: 0.55rem 0.85rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent-gold);
+  border-color: rgba(250, 204, 21, 0.4);
+}
+
+#input-conversion-status {
+  margin: 0.65rem 0 0.25rem;
+  font-size: 0.93rem;
+  color: var(--accent-cyan);
+}
+
+#network-limit-message {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-amber);
+}
+
+/* صندوق الأدوات */
+.toolbox {
+  background-color: rgba(20, 32, 56, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1.15rem 0;
+}
+
+.toolbox .tool-button {
+  margin: 0.3rem 0.25rem;
+}
+
+/* الأزرار والروابط */
+button,
+.game a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.2rem;
+  border: 1px solid transparent;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+button:hover,
+.game a:hover {
+  transform: translateY(-1px);
+}
+
+button:active,
+.game a:active {
+  transform: translateY(0);
+}
+
+#start-level7-button,
+#continue-to-network-button,
+#run-level7-code-button,
+.game a[href*="level8"] {
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #04101c;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.25);
+}
+
+#start-level7-button:hover,
+#continue-to-network-button:hover,
+#run-level7-code-button:hover,
+.game a[href*="level8"]:hover {
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.42);
+}
+
+.tool-button,
+#insert-level7-example-button,
+#use-level7-solution-button {
+  background-color: var(--bg-elevated);
+  color: var(--accent-gold);
+  border-color: rgba(250, 204, 21, 0.32);
+}
+
+.tool-button:hover,
+#insert-level7-example-button:hover,
+#use-level7-solution-button:hover {
+  background-color: rgba(250, 204, 21, 0.14);
+  border-color: var(--accent-gold);
+}
+
+#reset-level7-code-button,
+.game a[href*="levels.html"] {
+  background-color: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+#reset-level7-code-button:hover,
+.game a[href*="levels.html"]:hover {
+  color: var(--text-primary);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+/* المحاولات والتغذية الراجعة والمخرجات */
+#level7-attempt-count {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+#level7-feedback {
+  font-weight: 600;
+  color: var(--accent-amber);
+  min-height: 1.5rem;
+}
+
+#level7-output {
+  background-color: #050811;
+  border-inline-start: 4px solid var(--accent-emerald);
+  color: var(--accent-emerald);
+  min-height: 2.75rem;
+}
+
+#level7-solution-box {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius-md);
+}
+
+/* مشهد النهاية وتحذير التذبذب */
+#level7-complete-scene {
+  text-align: center;
+}
+
+#level7-complete-scene h2 {
+  border: none;
+  padding: 0;
+  color: var(--accent-emerald);
+}
+
+.power-warning {
+  display: inline-block;
+  direction: ltr;
+  margin: 0.6rem auto 1.1rem;
+  padding: 0.55rem 1.1rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-weight: 700;
+  color: var(--accent-danger);
+  background-color: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: var(--radius-sm);
+  animation: warningBlink 1.1s ease-in-out infinite;
+}
+
+@keyframes warningBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(248, 113, 113, 0.25);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 4px rgba(248, 113, 113, 0.08);
+  }
+}
+
+#level7-complete-scene a {
+  margin: 0.5rem 0.35rem 0;
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 600px) {
+  .game {
+    width: calc(100% - 1rem);
+    margin: 1rem auto 2.5rem;
+  }
+
+  .network-preview,
+  .cell-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  button,
+  .game a {
+    width: 100%;
+  }
+
+  .editor-actions {
+    flex-direction: column;
+  }
+}
+/* بطاقات الشرح والتدرج التعليمي */
+.lesson-explanation {
+  text-align: start;
+}
+
+.lesson-steps {
+  margin: 0.8rem 0 1.2rem;
+  padding-inline-start: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.lesson-steps li {
+  margin-block: 0.45rem;
+}
+
+#input-demo-value {
+  width: min(100%, 18rem);
+  padding: 0.65rem 0.85rem;
+  direction: ltr;
+  text-align: left;
+}
+
+#input-demo-output,
+#for-demo-output {
+  min-height: 4rem;
+  background: #050811;
+  border-inline-start: 4px solid var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+#input-demo-progress,
+#for-demo-progress {
+  min-height: 1.6rem;
+  color: var(--accent-cyan);
+}
+/* أزرار مشاهد الشرح والتجارب */
+#continue-to-input-practice-button,
+#continue-to-for-lesson-button,
+#continue-to-for-practice-button,
+#run-input-example-button,
+#run-for-example-button {
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #04101c;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.22);
+}
+
+#show-raw-input-example-button,
+#show-int-input-example-button,
+#insert-for-example-button {
+  background-color: var(--bg-elevated);
+  color: var(--accent-gold);
+  border-color: rgba(250, 204, 21, 0.32);
+}
+
+#continue-to-input-practice-button:hover,
+#continue-to-for-lesson-button:hover,
+#continue-to-for-practice-button:hover,
+#run-input-example-button:hover,
+#run-for-example-button:hover {
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.4);
+}

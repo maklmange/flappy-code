@@ -30,7 +30,7 @@ body {
   transition: opacity 1.2s ease;
 }
 
-#matrix-canvas.faded {
+#matrix-canvas.fade-out {
   opacity: 0.12;
 }
 

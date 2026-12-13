@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>level1</title>
-    <link rel="stylesheet" href="style/level1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+<link rel="stylesheet" href="../style/level1.css">
+<link rel="stylesheet" href="../style/code-editor.css">
 </head>
 <body>
     <canvas id="matrix-canvas" hidden></canvas>
@@ -19,9 +21,9 @@
                 بايت: الحمد لله ...لست وحدي
             </p>
             <p>
-                اسمي بايت كنت في يوم ما لغه برمجه رائعه كانت لي مميزات رائعه لاكن الزمن لا يرحم 
-                وها انا المميزات التي كانت تميزني صارت قديمه و سيه و في النهايه تدمرت 
-                انا اعرف عيوبي و اريد التغير هل تساعدني علي ذالك 
+                اسمي بايت كنت في يوم ما لغه برمجه رائعه كانت لي مميزات رائعه لكن الزمن لا يرحم 
+                وها انا المميزات التي كانت تميزني صارت قديمه و سيئه و في النهايه تدمرت 
+                انا اعرف عيوبي و اريد التغير هل تساعدني علي ذلك 
             </p>
             <p>
                 ساعدني و في المقابل سأعلمك البرمجه هل تقبل
@@ -32,13 +34,14 @@
             <h2>اعد اول رساله للعالم </h2>
             <p>اكتب هذا السطر </p>
             <code dir="ltr">print("Hello World")</code>
-            <label for="frist_code">اكتب الكود هنا</label>
+            <label for="first-code-input">اكتب الكود هنا</label>
             <textarea id="first-code-input"
                 dir="ltr"
                 rows="2"
                 spellcheck="false"></textarea>
             <button id="run-first-code-button" type="button">شغّل الكود</button>
             <pre id="first-code-output" aria-live="polite"></pre>
+            <div id="first-solution-box" class="python-solution-box" hidden><p>الحل المقترح:</p><pre class="python-solution"><code></code></pre><button id="use-first-solution" class="python-solution-use" type="button" hidden>ضع الحل في المحرر</button></div>
             <button id="continue-to-explanation" type="button" hidden>تابع</button>
         </section>
         <section id="explanation-scene" hidden>
@@ -60,14 +63,20 @@
 
             <button id="check-repeat-button" type="button">تحقق</button>
             <p id="repeat-feedback" aria-live="polite"></p>
+            <div id="repeat-solution-box" class="python-solution-box" hidden><p>الحل المقترح:</p><pre class="python-solution"><code></code></pre><button id="use-repeat-solution" class="python-solution-use" type="button" hidden>ضع الحل في المحرر</button></div>
         </section>
         <section id="complete-scene" hidden>
             <h2>عاد أول ضوء!</h2>
             <p>بايت: أتمنى أن نساعد بعضنا البعض. أنت تساعدني على بناء عالمي، وأنا أعلّمك البرمجة.</p>
-            <a href="levels.html">العودة إلى المراحل</a>
+            <a href="../levels.html">العودة إلى المراحل</a>
         </section>
 
     </main>
-    <script src="scripts/level1.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+<script src="../scripts/python-editor.js"></script>
+<script src="../scripts/python-runtime.js"></script>
+<script src="../scripts/level1.js"></script>
 </body>
 </html>
+

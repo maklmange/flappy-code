@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحلة السابعة: شبكة الخلايا</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="../style/code-editor.css">
+  <link rel="stylesheet" href="../style/level7.css">
+</head>
+<body>
+  <div id="world-code-background" aria-hidden="true">
+    <span>world = "alive"</span><span>print("Byte is safe")</span>
+    <span>if boss_state == "exposed":</span><span>attack()</span>
+    <span>elif boss_state == "charging":</span><span>defend()</span>
+    <span>else:</span><span>recharge()</span>
+    <span>energy = 5</span><span>world = "changing"</span>
+    <span>print(world)</span><span>rebuild()</span>
+  </div>
+
+  <main class="game">
+    <section id="network-intro-scene">
+      <h1>المرحلة السابعة: شبكة الخلايا</h1>
+      <p>بعد عودة قلب الطاقة، ظهرت أمام بايت شبكة من ست خلايا. يقول بايت: «أستطيع شحن خلية واحدة، لكن شحنها كلّها يدويًا بطيء. علّمني كيف أسأل عن العدد وأكرر الأمر!»</p>
+      <div class="network-preview" aria-hidden="true">
+        <span class="network-cell"></span><span class="network-cell"></span><span class="network-cell"></span>
+        <span class="network-cell"></span><span class="network-cell"></span><span class="network-cell"></span>
+      </div>
+      <button id="start-level7-button" type="button">ابدأ تعليم بايت</button>
+    </section>
+
+    <section id="input-lesson-scene" hidden>
+      <h2>الدرس الأول: كيف يستقبل البرنامج إجابتك؟</h2>
+      <div class="lesson-explanation">
+        <p><code dir="ltr">input()</code> توقف البرنامج لحظةً وتستقبل ما تكتبه. لكن ما تكتبه يصل أولًا على هيئة <strong>نص</strong>، حتى لو كتبت الرقم 4.</p>
+        <pre dir="ltr"><code>answer = input("اكتب رقمًا: ")
+print(type(answer).__name__)
+# str</code></pre>
+        <p>لذلك لا نستطيع وضع إجابة <code dir="ltr">input()</code> مباشرةً داخل <code dir="ltr">range()</code>. نحوّلها إلى عدد صحيح باستخدام <code dir="ltr">int()</code>:</p>
+        <pre dir="ltr"><code>answer = input("اكتب رقمًا: ")
+count = int(answer)
+print(type(count).__name__)
+# int</code></pre>
+      </div>
+      <ol class="lesson-steps">
+        <li><code dir="ltr">input()</code> تستقبل إجابتك كنص.</li>
+        <li><code dir="ltr">int(answer)</code> تحوّل النص الرقمي إلى عدد صحيح.</li>
+        <li>بعد التحويل يمكن استخدام العدد لتحديد عدد مرات التكرار.</li>
+      </ol>
+      <button id="continue-to-input-practice-button" type="button">جرّب بنفسك</button>
+    </section>
+
+    <section id="input-practice-scene" hidden>
+      <h2>جرّب input() و int()</h2>
+      <p>اكتب قيمة في مربع الإدخال، ثم جرّب المثالين ولاحظ نوع القيمة قبل التحويل وبعده.</p>
+      <label for="input-demo-value">القيمة التي ستدخلها الدالة:</label>
+      <input id="input-demo-value" type="text" value="4" inputmode="numeric" autocomplete="off">
+      <div class="editor-actions">
+        <button id="show-raw-input-example-button" type="button">مثال: input كنص</button>
+        <button id="show-int-input-example-button" type="button">مثال: التحويل إلى int</button>
+        <button id="run-input-example-button" type="button">شغّل المثال</button>
+      </div>
+      <label for="input-demo-code">كود المثال:</label>
+      <textarea id="input-demo-code" dir="ltr" rows="5" spellcheck="false"></textarea>
+      <pre id="input-demo-output" dir="ltr" aria-live="polite"></pre>
+      <p id="input-demo-progress" aria-live="polite">جرّب المثالين للمتابعة.</p>
+      <button id="continue-to-for-lesson-button" type="button" hidden>فهمت الإدخال والتحويل</button>
+    </section>
+
+    <section id="for-lesson-scene" hidden>
+      <h2>الدرس الثاني: كرر الأمر باستخدام for</h2>
+      <p>تستخدم حلقة <code dir="ltr">for</code> لتكرار الأوامر. تخبر <code dir="ltr">range(4)</code> بايثون أن تنفّذ جسم الحلقة أربع مرات.</p>
+      <pre dir="ltr"><code>for cell in range(4):
+    print("شحن الخلية", cell + 1)</code></pre>
+      <ol class="lesson-steps">
+        <li><code dir="ltr">for cell</code>: اسم مؤقت يتغير في كل دورة.</li>
+        <li><code dir="ltr">range(4)</code>: يحدد أربع دورات، وتبدأ قيم <code dir="ltr">cell</code> من 0.</li>
+        <li><code dir="ltr">:</code> تعني أن جسم الحلقة سيبدأ في السطر التالي.</li>
+        <li>المسافات الأربع قبل <code dir="ltr">print()</code> تعني أن هذا السطر داخل الحلقة، فيتكرر معها.</li>
+      </ol>
+      <button id="continue-to-for-practice-button" type="button">شاهد الحلقة وهي تعمل</button>
+    </section>
+
+    <section id="for-practice-scene" hidden>
+      <h2>تجربة حلقة for</h2>
+      <p>شغّل المثال، وستظهر الخلايا الأربع في الطرفية واحدةً بعد الأخرى.</p>
+      <button id="insert-for-example-button" type="button">إدراج مثال الحلقة</button>
+      <label for="for-demo-code">عدّل الكود إن أردت:</label>
+      <textarea id="for-demo-code" dir="ltr" rows="5" spellcheck="false"></textarea>
+      <button id="run-for-example-button" type="button">شغّل الحلقة</button>
+      <pre id="for-demo-output" dir="ltr" aria-live="polite"></pre>
+      <p id="for-demo-progress" aria-live="polite"></p>
+      <button id="continue-to-network-button" type="button" hidden>استخدم ما تعلمته لشحن الشبكة</button>
+    </section>
+
+    <section id="network-challenge-scene" hidden>
+      <h2>التحدي: اشحن شبكة الخلايا</h2>
+      <p>اجمع الآن ما تعلمته: اقرأ العدد من <code dir="ltr">input()</code>، حوّله إلى عدد صحيح بـ <code dir="ltr">int()</code>، ثم كرر <code dir="ltr">recharge()</code> بحلقة <code dir="ltr">for</code>.</p>
+      <div class="toolbox lesson-explanation">
+        <h3>خطة الكود</h3>
+        <ol class="lesson-steps">
+          <li>احفظ العدد المحوّل في متغير.</li>
+          <li>إذا كان أكبر من 6، اجعله 6 باستخدام <code dir="ltr">if</code>؛ فالشبكة تحتوي على ست خلايا فقط.</li>
+          <li>استخدم <code dir="ltr">for cell in range(count):</code>.</li>
+          <li>ضع <code dir="ltr">recharge()</code> داخل الحلقة بمسافة بادئة من أربع مسافات.</li>
+        </ol>
+      </div>
+
+      <div class="network-status">
+        <div id="cell-grid" class="cell-grid" role="group" aria-label="شبكة من ست خلايا">
+          <span id="cell-1" class="network-cell" aria-label="الخلية الأولى"></span>
+          <span id="cell-2" class="network-cell" aria-label="الخلية الثانية"></span>
+          <span id="cell-3" class="network-cell" aria-label="الخلية الثالثة"></span>
+          <span id="cell-4" class="network-cell" aria-label="الخلية الرابعة"></span>
+          <span id="cell-5" class="network-cell" aria-label="الخلية الخامسة"></span>
+          <span id="cell-6" class="network-cell" aria-label="الخلية السادسة"></span>
+        </div>
+        <p id="charge-counter" aria-live="polite">الخلايا المشحونة: 0 / 6</p>
+        <div id="charge-progressbar" class="charge-progressbar" role="progressbar" aria-label="تقدم شحن الخلايا" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <div id="charge-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="input-panel">
+        <label for="cell-count-input">كم خلية تريد شحنها؟</label>
+        <input id="cell-count-input" type="number" min="1" max="99" step="1" value="4" inputmode="numeric">
+        <p id="input-conversion-status" aria-live="polite">ستظهر هنا قيمة الإدخال بعد تحويلها إلى عدد صحيح.</p>
+        <p id="network-limit-message" aria-live="polite"></p>
+      </div>
+
+      <aside class="toolbox" aria-label="أدواتك المفتوحة">
+        <h3>قوالب تساعدك في الكتابة</h3>
+        <button class="tool-button" data-code='int(input("كم خلية؟ "))' type="button">input مع int</button>
+        <button class="tool-button" data-code="for cell in range(count):&#10;    " type="button">for مع الإزاحة</button>
+        <button class="tool-button" data-code="    recharge()" type="button">recharge داخل الحلقة</button>
+        <button class="tool-button" data-code="if count &gt; 6:&#10;    count = 6" type="button">حد الست خلايا بـ if</button>
+      </aside>
+
+      <label for="level7-code-input">اكتب البرنامج كاملًا هنا:</label>
+      <textarea id="level7-code-input" dir="ltr" rows="8" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button id="insert-level7-example-button" type="button">إدراج حل بايت كمثال</button>
+        <button id="reset-level7-code-button" type="button">مسح الكود</button>
+        <button id="run-level7-code-button" type="button">شغّل الكود</button>
+      </div>
+      <p id="level7-attempt-count" aria-live="polite">المحاولات: 0 من 3</p>
+      <p id="level7-feedback" aria-live="polite"></p>
+      <pre id="level7-output" dir="ltr" aria-live="polite"></pre>
+      <div id="level7-solution-box" hidden>
+        <p>حل مقترح:</p>
+        <pre class="python-solution" dir="ltr"><code id="level7-solution-code"></code></pre>
+        <button id="use-level7-solution-button" type="button" hidden>ضع الحل في المحرر</button>
+      </div>
+    </section>
+
+    <section id="level7-complete-scene" hidden>
+      <h2>أضاءت شبكة الخلايا!</h2>
+      <p id="level7-complete-message">بايت: استقبلت العدد وحوّلته ثم كررت الشحن لكل خلية.</p>
+      <p id="power-warning" class="power-warning" aria-live="polite">WARNING: power fluctuating...</p>
+      <p>بايت: الطاقة لا تزال تتذبذب. في المرحلة القادمة سنجعل البرنامج يراقبها ويكرر العمل ما دام الخطر قائمًا.</p>
+      <a href="./level8.html">تابع إلى المرحلة الثامنة</a>
+      <a href="../levels.html">العودة إلى المراحل</a>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/python/python.min.js"></script>
+  <script src="../scripts/python-editor.js"></script>
+  <script src="../scripts/python-runtime.js"></script>
+  <script src="../scripts/level7.js"></script>
+</body>
+</html>
